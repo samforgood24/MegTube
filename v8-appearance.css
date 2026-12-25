@@ -1,0 +1,57 @@
+:root[data-v8-theme="dark"] { color-scheme: dark; }
+:root[data-v8-theme="light"] { color-scheme: light; }
+.v8-appearance-switch {
+  position: fixed; inset-inline-start: 12px; inset-block-end: 13px; z-index: 12;
+  border: 1px solid #a7a7a7; border-radius: 999px; padding: 7px 12px;
+  color: #303030; background: #f0f0f0; font: 700 12px/1.45 "Segoe UI",system-ui,sans-serif;
+  min-height: 36px; cursor: pointer; white-space: nowrap;
+}
+.topbar-actions .v8-appearance-switch { position: static; }
+:root[data-v8-theme="dark"] .v8-appearance-switch { background:#282828;color:#e4e4e4;border-color:#878787; }
+.v8-appearance-switch:focus-visible { outline:2px solid #828282;outline-offset:3px; }
+@media(max-width:430px){.v8-appearance-switch{padding-inline:8px;font-size:11px}}
+
+:root[data-v8-theme="light"] body {
+  --bg-space:#f4f4f4;--bg-sidebar:#eeeeee;--bg-topbar:#f2f2f2;--bg-card:#fff;
+  --bg-card-hover:#ebebeb;--border-subtle:#d0d0d0;--border-bright:#7f7f7f;
+  --text-main:#1d1d1d;--text-muted:#4b4b4b;--text-dim:#595959;
+  --accent-cyan:#474747;--accent-blue:#474747;--accent-violet:#4a4a4a;--accent-emerald:#4a4a4a;
+  --bg-root:#f7f7f7;--bg-input:#f9f9f9;--bg-elevated:#e9e9e9;--border-strong:#bababa;
+  --accent:#494949;--accent-secondary:#515151;--green:#4d4d4d;
+  background:#f4f4f4;color:#1d1d1d;
+}
+:root[data-v8-theme="light"] :is(.app-container,.sidebar,.topbar,.sidebar-footer,.glass-card,
+ .prism-card,.studio-hero,.studio-hero-main,.prism-hero,.step-card,.dashboard-card,
+ .settings-card,.card,.flow-card,.sidebar-header,.sub-header-row,.sidebar-body,.sidebar-footer,
+ .connection-pill,.workspace-hero,.movie-brief,.tab-content,.queue-table-wrap,
+ .menu-panel,.modal-content,.dashboard-hero,.panel,.card-header,.side-panel,
+ .queue-item,.assets-gallery-grid,.bulk-workspace,.thumb-preview-container) {
+  background:#fcfcfc!important;color:#1d1d1d!important;border-color:#cfcfcf!important;
+  box-shadow:none;
+}
+:root[data-v8-theme="light"] :is(.sidebar-brand,.sidebar-nav,.sidebar-section-label,
+ .page-heading,.page-title,.brand-title,.wordmark,.tab-btn,.gate-title,.gate-desc,
+ .setting-label,.field-hint,.empty-state-box,.panel-title,.card-title,.stat-label,.header-desc,
+ .card-subtitle,.card-body,.muted,.log-entry,.log-text,.prep-label,.input-label,.mode-badge,
+ .flow-table td,.flow-table th,.queue-counter,.connection-pill span,.breadcrumb,.v8-light-copy) {
+  color:#3b3b3b!important;
+}
+:root[data-v8-theme="light"] :is(input:not([type=checkbox]):not([type=radio]),textarea,select,
+ .flow-select,.flow-input,.scene-card,.workflow-button,.action-btn,.mini-btn,.flow-pill-btn,
+ .nav-item,.stepper-item,.secondary-btn,.btn-mini,.setting-item,.tab-pane details,
+ .stepper-nav-wrapper,.master-prompt-banner,.extension-status-hero,.approval-gate-banner,
+ .capcut-wave-badge,.sidebar-collapse-btn,.field-group,.format-toggle,.sub-card,.mini-stat) {
+  color:#272727!important;background:#efefef!important;border-color:#cacaca!important;
+}
+:root[data-v8-theme="light"] :is(.primary,.primary-glow-btn,.flow-btn-primary,.flow-btn-glow,.gate-btn-approve,
+ .nav-item.active,.stepper-item.active,.action-btn.active,.tab-btn.active) {
+  color:#fff!important;background:#515151!important;border-color:#515151!important;
+}
+:root[data-v8-theme="light"] :is(.mt-signature,.sidebar-section-label,.footer-brand) {background:#eaeaea!important;color:#3f3f3f!important}
+:root[data-v8-theme="light"] :is(#popup, body.popup, .popup-container, .popup-header, .popup-card, .popup-footer) {background:#f0f0f0!important;color:#2b2b2b!important}
+:root[data-v8-theme="light"] a:not(.button):not(.primary) { color:#3c3c3c; }
+
+:root[data-v8-theme="light"] :is(.brand-name,.companion-label,.ext-tier-pill,.prompt-text,.toggle-label) {color:#3c3c3c!important}
+:root[data-v8-theme="light"] :is(.stat-item,.nav-tabs-bar,.nav-tab-btn) {background:#eaeaea!important;color:#323232!important;border-color:#cecece!important}
+:root[data-v8-theme="light"] .nav-tab-btn.active {background:#d2d2d2!important;color:#2d2d2d!important;border-color:#9f9f9f!important}
+.sub-header-row .v8-appearance-switch {position:static;min-height:26px;padding-block:3px}

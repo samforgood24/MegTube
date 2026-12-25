@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html data-v8-default="light" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegTube — Autonomous AI Video Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=quiet4">
+  <link rel="stylesheet" href="prism.css?v=quiet4">
+  
+  
+  
+<script>if(sessionStorage.getItem('mt-return-dashboard')==='yes' && /[?&](account|signin)=/.test(location.search)){sessionStorage.removeItem('mt-return-dashboard');location.replace('./dashboard.html'+location.search)}</script><link rel="stylesheet" href="./v8-appearance.css"><script src="./v8-appearance.js?v=layout2"></script>
+<link rel="stylesheet" href="v8-dialogs.css?v=quiet4">
+<style>
+.mt-online{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 16px;padding:4px 12px;color:#c8c8c8;background:#1b1b1b;font:600 12px/1.4 "Segoe UI",system-ui,sans-serif}
+.mt-online a,.mt-help a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8c8c8c;display:inline-block;padding:6px 0}
+.mt-online a:hover,.mt-help a:hover{text-decoration-thickness:2px}
+.mt-online a:focus-visible,.mt-help a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.mt-help{color:#c8c8c8;line-height:1.5}
+:root[data-v8-theme="light"] :is(.mt-online,.mt-help){color:#3c3c3c;background:#ededed}
+body.dark-theme{display:flex;flex-direction:column;height:100dvh}
+body>.mt-online{flex:none;justify-content:flex-start;padding:3px 18px;gap:0 18px}
+#app-workspace-shell{flex:1 1 0;height:auto;min-height:0}
+#app-workspace-shell .main-content{height:100%;min-width:0}
+@media(max-width:540px){body>.mt-online{gap:0 12px;justify-content:center;padding-inline:5px}}
+</style><style>
+body>.mt-online{min-height:37px;padding:2px clamp(12px,3vw,28px);border-bottom:1px solid #82828245}
+body>.mt-online a{font-weight:550;text-underline-offset:.2em}
+body>.mt-online a:focus-visible{outline-offset:2px}
+@media(max-width:600px){body>.mt-online{line-height:1.25;gap:0 9px;justify-content:center}body>.mt-online a{padding:5px}}
+</style><link rel="stylesheet" href="max.css?v=quiet4"><link rel="stylesheet" href="meg-brand.css?v=layout2"><link rel="stylesheet" href="meg-rim.css?v=quiet4"><script defer src="meg-rim.js"></script><script defer src="portable-brand.js?v=layout2"></script><style id="meg-brand-layout-safety">.sidebar-brand{min-width:0;overflow:hidden}.sidebar-brand>img.meg-portable-wordmark{display:block;width:100%;max-width:190px;height:auto;max-height:48px;object-fit:contain}.topbar-actions{min-width:0;flex-wrap:wrap}.main-content{min-width:0}</style><link rel="stylesheet" href="./studio-layout.css?v=quiet4"><link rel="stylesheet" href="./mobile-polish.css?v=18"><script defer src="./mobile-polish.js?v=18"></script></head>
+<body class="dark-theme"><nav class="mt-online" aria-label="MegTube online"><a href="https://megtube.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">MegTube.com</a><a href="./dashboard.html">Local dashboard</a><a href="https://megtube.com/dashboard/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Account</a><a href="https://megtube.com/site/product-downloads" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Downloads</a><a href="https://megtube.com/site/demos" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Demos</a><a href="https://megtube.com/site/demos#companion" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Extension demo</a></nav>
+  <div class="app-container" id="app-workspace-shell">
+    <!-- Left Collapsible & Responsive Navigation Rail -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-circle brand-logo-wrap" data-mt-icon="brand" data-mt-size="30"></div>
+        <div class="brand-text">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="brand-title">MegTube</span>
+            <span class="brand-pro-chip" id="web-brand-tier-badge">STUDIO</span>
+          </div>
+          <span class="brand-tag" id="web-brand-sub-tag">Autonomous AI Suite</span>
+        </div>
+        <button type="button" class="sidebar-collapse-btn smart-btn" id="btn-sidebar-collapse" title="Collapse / Expand Sidebar" aria-label="Toggle Navigation Rail">
+          <span data-mt-icon="panelSplit" data-mt-size="14"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Studio navigation">
+        <div class="sidebar-section-label">WORKSPACE</div>
+        <button class="nav-item active" data-tab="tab-hub" id="nav-tab-hub" title="Studio Hub">
+          <span class="nav-icon" data-mt-icon="hub" data-mt-size="16"></span>
+          <span class="nav-label">Studio Hub</span>
+        </button>
+        <button class="nav-item" data-tab="tab-pipeline" id="nav-tab-pipeline" title="15-Step Creator">
+          <span class="nav-icon" data-mt-icon="pipeline" data-mt-size="16"></span>
+          <span class="nav-label"><span class="nav-long">15-Step Creator</span><span class="nav-short" aria-hidden="true">Creator</span></span>
+        </button>
+        <button class="nav-item" data-tab="tab-dashboard" id="nav-tab-dashboard" title="Growth Analytics">
+          <span class="nav-icon" data-mt-icon="dashboard" data-mt-size="16"></span>
+          <span class="nav-label"><span class="nav-long">Growth &amp; KPIs</span><span class="nav-short" aria-hidden="true">Growth</span></span>
+        </button>
+
+        <div class="sidebar-section-label">AI INTEGRATIONS</div>
+        <button type="button" class="nav-item" data-tab="tab-bulk-images" id="nav-tab-bulk-images" title="Bulk Images" aria-label="Bulk Images">
+          <span class="nav-icon" data-mt-icon="sparkles" data-mt-size="16"></span><span class="nav-label">Images</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="tab-bulk-videos" id="nav-tab-bulk-videos" title="Bulk Flow Videos" aria-label="Bulk Flow Videos">
+          <span class="nav-icon" data-mt-icon="pipeline" data-mt-size="16"></span><span class="nav-label">Videos</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="tab-reference-video" id="nav-tab-reference-video" title="Reference Video" aria-label="Reference Video">
+          <span class="nav-icon" data-mt-icon="pipeline" data-mt-size="16"></span><span class="nav-label">Reference</span>
+        </button>
+        <button class="nav-item" data-tab="tab-mcp-hub" id="nav-tab-mcp-hub" title="AI Agent Hub">
+          <span class="nav-icon" data-mt-icon="mcp" data-mt-size="16"></span>
+          <span class="nav-label"><span class="nav-long">AI Agent Hub</span><span class="nav-short" aria-hidden="true">Agents</span></span>
+        </button>
+        <button class="nav-item" data-tab="tab-settings" id="nav-tab-settings" title="Preferences &amp; API">
+          <span class="nav-icon" data-mt-icon="settings" data-mt-size="16"></span>
+          <span class="nav-label">Preferences</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="bridge-status-card" style="margin-bottom:6px;">
+          <div class="status-indicator" style="font-size:11px; color:#b0b0b0; gap:6px;">
+            <span data-mt-icon="mcp" data-mt-size="12"></span>
+            <span class="squeeze-text" id="web-mcp-live-pill">MCP: IDLE</span>
+          </div>
+        </div>
+        <div class="bridge-status-card">
+          <div class="status-indicator">
+            <span class="pulse-dot"></span>
+            <span class="squeeze-text" id="bridge-status-text">Studio Online</span>
+          </div>
+          <span class="bridge-subtext squeeze-text" id="extension-status-text">Extension Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Global Responsive Topbar (Squeezes seamlessly to Icons on Narrow Screens) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-heading">Studio Hub</h1>
+          <span class="breadcrumb" id="page-subheading">Autonomous 15-Step YouTube Growth Studio</span>
+        </div>
+        <div class="topbar-actions" aria-label="Global studio controls">
+          <button type="button" class="flow-pill-btn primary" id="v8-pair-open" aria-haspopup="dialog">Connect Flow</button>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span data-mt-icon="globe" data-mt-size="14" style="color:#38bdf8;"></span>
+            <select id="global-target-lang" class="flow-select squeeze-select" style="width:auto; min-width:146px; padding:6px 10px; font-size:12px;" title="Global Output Video Language (All 15 Steps &amp; Voiceover)">
+              <option value="English">English (EN)</option>
+            </select>
+            <input type="text" id="custom-lang-input" class="flow-input" placeholder="Language or ISO (e.g. Swahili / sw)" style="display:none; width:175px; padding:5px 8px; font-size:12px;">
+          </div>
+          <select id="brand-kit-select" class="flow-select squeeze-select" style="width:auto; min-width:110px; padding:6px 10px; font-size:12px;" title="Channel Brand Kit">
+            <option value="">Brand Kit</option>
+          </select>
+          <button class="capcut-wave-badge smart-btn" id="btn-sound-toggle" title="Toggle Studio Audio">
+            <span id="sound-toggle-icon" data-mt-icon="volume" data-mt-size="14"></span><span class="squeeze-text">Audio</span>
+          </button>
+          <button type="button" class="mxback" id="mxopen">Open Studio</button><button class="flow-pill-btn smart-btn" id="btn-turbo-autopilot" title="Run 15-Step AI Pipeline">
+            <span data-mt-icon="sparkles" data-mt-size="14"></span><span class="squeeze-text">Auto-Create</span>
+          </button>
+          <button class="flow-pill-btn smart-btn" id="btn-master-prompts-modal" title="Creative Directives">
+            <span data-mt-icon="crown" data-mt-size="14"></span><span class="squeeze-text">Directives</span>
+          </button>
+          <button class="flow-pill-btn smart-btn" id="btn-open-flow-web" title="Open Google Flow">
+            <span data-mt-icon="globe" data-mt-size="14"></span><span class="squeeze-text">Flow</span>
+          </button>
+          <button class="flow-pill-btn primary smart-btn" id="btn-sync-all-extension" title="Sync to Extension">
+            <span data-mt-icon="pipeline" data-mt-size="14"></span><span class="squeeze-text">Sync</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 15-STEP HORIZONTAL STEPPER BAR -->
+      <div class="stepper-nav-wrapper" id="stepper-nav-wrapper" style="display: none;">
+        <a id="step-skill-link" href="./skills-step-1.md" target="_blank" rel="noopener" hidden>Step guide (SKILL.md)</a>
+        <div class="stepper-track" id="stepper-track">
+          <button type="button" class="stepper-item active" data-step-target="1" id="step-pill-1"><span class="stepper-num">01</span><span>Reference</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="2" id="step-pill-2"><span class="stepper-num">02</span><span>Title & cover</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="3" id="step-pill-3"><span class="stepper-num">03</span><span>Script</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="4" id="step-pill-4"><span class="stepper-num">04</span><span>Storyboard</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="5" id="step-pill-5"><span class="stepper-num">05</span><span>Narration</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="6" id="step-pill-6"><span class="stepper-num">06</span><span>Prompts</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="7" id="step-pill-7"><span class="stepper-num">07</span><span>Format</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="8" id="step-pill-8"><span class="stepper-num">08</span><span>Flow queue</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="9" id="step-pill-9"><span class="stepper-num">09</span><span>Verify media</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="10" id="step-pill-10"><span class="stepper-num">10</span><span>Timeline</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="11" id="step-pill-11"><span class="stepper-num">11</span><span>Effects</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="12" id="step-pill-12"><span class="stepper-num">12</span><span>Motion</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="13" id="step-pill-13"><span class="stepper-num">13</span><span>Audio mix</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="14" id="step-pill-14"><span class="stepper-num">14</span><span>Render</span></button>
+          <span class="stepper-arrow"></span>
+          <button type="button" class="stepper-item" data-step-target="15" id="step-pill-15"><span class="stepper-num">15</span><span>Delivery</span></button>
+        </div>
+      </div>
+
+      <!-- TAB: STUDIO HUB -->
+      <section class="tab-pane active" id="tab-hub">
+        <section class="prism-intro" aria-labelledby="prism-intro-title">
+          <div class="prism-intro-copy">
+            <p class="prism-kicker"><span></span> MEGTUBE 8 · PRODUCTION STUDIO</p>
+            <h2 id="prism-intro-title">From idea to final cut.</h2>
+            <p>Start a video, track active productions, and find your finished work in one place.</p>
+          </div>
+          <div class="prism-art" aria-hidden="true"><i></i><i></i><i></i><img src="favicon.svg" alt=""></div>
+        </section>
+        <!-- Filter Bar -->
+        <div class="hub-filter-bar">
+          <div class="hub-pills" id="hub-filter-pills">
+            <button class="hub-pill active" data-filter="all">• All <span id="hub-cnt-all">0</span></button>
+            <button class="hub-pill" data-filter="making">• Making <span id="hub-cnt-making">0</span></button>
+            <button class="hub-pill" data-filter="needs_you">• Needs you <span id="hub-cnt-needs_you">0</span></button>
+            <button class="hub-pill" data-filter="finished">• Finished <span id="hub-cnt-finished">0</span></button>
+            <button class="hub-pill" data-filter="failed">• Failed <span id="hub-cnt-failed">0</span></button>
+          </div>
+          <div class="hub-actions">
+            <button class="hub-action-btn primary" id="hub-btn-scan"><span data-mt-icon="refresh" data-mt-size="14"></span> Scan Projects</button>
+            <button class="hub-action-btn secondary" id="hub-btn-new-video">+ New Video</button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="tube-cards-grid" id="tube-cards-grid">
+          <div class="grid-loading">Loading projects from disk...</div>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="tab-bulk-images" aria-label="Bulk Images">
+        <div data-bulk-kind="image"></div>
+      </section>
+      <section class="tab-pane" id="tab-bulk-videos" aria-label="Bulk Flow Videos" data-bulk-kind="video"></section>
+      <section class="tab-pane" id="tab-reference-video" aria-label="Reference Video">
+        <div class="glass-card bulk-workspace">
+          <h3>Image to video</h3>
+          <p>Keep the Flow companion open. It will queue a video after saving and validating the reference image.</p>
+          <form class="bulk-workspace-form" id="reference-video-form">
+            <label>Project name <input class="flow-input" name="title" maxlength="100" required></label>
+            <label>Visual style <input class="flow-input" name="style" maxlength="100" required placeholder="e.g. Cinematic photography"></label>
+            <label>Image model in Flow <input class="flow-input" name="image_model" maxlength="100" required></label>
+            <label>Video model in Flow <input class="flow-input" name="video_model" maxlength="100" required></label>
+            <label>Aspect ratio <select class="flow-select" name="aspect_ratio"><option>16:9</option><option>9:16</option></select></label>
+            <label class="bulk-wide">Image prompt <textarea class="flow-input" name="image_prompt" required maxlength="4000"></textarea></label>
+            <label class="bulk-wide">Motion prompt <textarea class="flow-input" name="motion_prompt" required maxlength="4000"></textarea></label>
+            <button class="flow-btn-primary" type="submit">Queue reference and video</button>
+          </form>
+          <p id="reference-video-status" role="status"></p>
+          <ul id="reference-video-results"></ul>
+        </div>
+      </section>
+      <!-- TAB: DASHBOARD -->
+      <section class="tab-pane" id="tab-dashboard">
+        <div class="dashboard-hero">
+          <h2>Autonomous 15-Step YouTube Production Studio</h2>
+          <p>Extract competitor intel, twist viral hooks, synthesize neural voices, generate consistent AI visuals, duck soothing music to -22 dB, and package broadcast master videos.</p>
+          <div class="quick-start-row">
+            <div class="flow-input-group">
+              <input type="text" id="dash-yt-url" placeholder="Paste any competitor YouTube or Shorts link..." class="flow-input">
+              <button class="flow-btn-glow" id="dash-btn-analyze"><span data-mt-icon="pipeline" data-mt-size="14"></span> Launch 15-Step Pipeline</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="metric-card">
+            <span class="metric-icon"></span>
+            <div class="metric-info">
+              <span class="metric-num" id="stat-total-scenes">0</span>
+              <span class="metric-label">Scenes in Project</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-icon" data-mt-icon="pipeline" data-mt-size="16"></span>
+            <div class="metric-info">
+              <span class="metric-num" id="stat-pending-prompts">0</span>
+              <span class="metric-label">Prompts Queued</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-icon"></span>
+            <div class="metric-info">
+              <span class="metric-num" id="stat-captured-assets">0</span>
+              <span class="metric-label">Assets Captured from Flow</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-icon"></span>
+            <div class="metric-info">
+              <span class="metric-num" id="stat-status-badge">ONLINE</span>
+              <span class="metric-label">Daemon Bridge Status</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           15 UNBUNDLED MODULAR WORKFLOW STEPS
+           ========================================================================== -->
+
+      <!-- STEP 1: INGESTION & COMPETITOR SCRAPE -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step1-scrape"><div class="mxstage"><b>01 / 15</b>Review the reference and its transcript.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="hub" data-mt-size="16"></span> Step 1: Competitor Video Intelligence & Ingestion</h3>
+            <span class="header-desc">Extract full metadata, transcript, keyword tags, and reference thumbnail from any YouTube URL.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Full-Video Reverse-Engineering Intake • Title Formula • Description SEO • Format-Locked Tags • Thumbnail Forensics • Video Theme &amp; Sampled Frames</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step1')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(1, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <input type="text" id="scrape-url-input" class="flow-input" placeholder="https://www.youtube.com/watch?v=... or https://youtube.com/shorts/...">
+            <button class="flow-btn-glow" id="btn-run-scrape"><span data-mt-icon="search" data-mt-size="16"></span> Scrape Intel</button>
+            <button class="flow-pill-btn" id="btn-deep-research" style="background:linear-gradient(135deg, rgba(44,44,44,0.2), rgba(113,113,113,0.25)); border-color:rgba(44,44,44,0.55); color:#e0faff; font-weight:700; padding:10px 16px;"><span data-mt-icon="search" data-mt-size="14"></span> Deep URL Research (v8.0)</button>
+          </div>
+
+          <!-- Open Editable Deep Research Dossier (v8.0) -->
+          <div class="research-dossier-card" id="research-dossier-card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <span style="font-size:11px; color:#2c2c2c; font-weight:800; text-transform:uppercase;"><span data-mt-icon="sparkles" data-mt-size="15"></span> Multi-Layer Deep URL Research Dossier (Editable)</span>
+                <h4 id="research-topic-heading" style="margin:2px 0 0 0; color:#fafafa;">Research Ready</h4>
+              </div>
+              <span class="audit-status-pill ready" id="research-viral-score">Viral Score: --/100</span>
+            </div>
+            <div class="research-grid">
+              <div class="research-box">
+                <h5>Competitor Hook Audit</h5>
+                <textarea id="research-hook-edit" class="flow-textarea" style="min-height:66px; font-size:12px;"></textarea>
+              </div>
+              <div class="research-box">
+                <h5>Verified Key Facts (Free Web Context)</h5>
+                <textarea id="research-facts-edit" class="flow-textarea" style="min-height:66px; font-size:12px;"></textarea>
+              </div>
+              <div class="research-box">
+                <h5>Viewer Curiosity Questions</h5>
+                <textarea id="research-questions-edit" class="flow-textarea" style="min-height:66px; font-size:12px;"></textarea>
+              </div>
+            </div>
+            <div id="reverse-blueprint-summary" style="display:none; margin-top:12px; padding:12px 14px; border-radius:10px; background:rgba(23,23,23,0.85); border:1px solid rgba(245,158,11,0.35); font-size:12px; line-height:1.55; color:#d4d4d4;"></div>
+            <div id="research-frames-preview" style="display:none; margin:10px 0 0 0; padding:10px; border-radius:10px; background:rgba(23,23,23,0.75); border:1px solid rgba(56,189,248,0.28);"></div>
+          </div>
+
+          <!-- Overnight Batch URL Queue (v8.0) -->
+          <div style="margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(19,19,19,0.65); border:1px solid rgba(255,255,255,0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:700; color:#a1a1a1;">Overnight Batch URL Queue (1 URL per line — crash-safe checkpointing)</span>
+              <button class="btn-mini" id="btn-run-batch-queue" style="background:rgba(113,113,113,0.25); border:1px solid rgba(113,113,113,0.5); color:#dadada; padding:5px 12px; cursor:pointer;">▶ Run Batch Queue</button>
+            </div>
+            <textarea id="batch-url-queue-input" class="flow-textarea" style="min-height:54px; margin-top:8px; font-size:12px;" placeholder="https://www.youtube.com/watch?v=...&#10;https://www.youtube.com/watch?v=..."></textarea>
+          </div>
+          <div class="progress-bar-container" id="scrape-progress-box" style="display: none;">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="scrape-progress-fill" style="width: 0%;"></div>
+            </div>
+            <span class="progress-label" id="scrape-progress-label">Connecting to YouTube...</span>
+          </div>
+        </div>
+
+        <!-- Intel Results -->
+        <div class="glass-card results-box" id="scrape-results-card" style="display: none; margin-top: 16px;">
+          <div class="video-meta-grid">
+            <div class="thumbnail-preview-col">
+              <img id="intel-thumb-img" src="" alt="Thumbnail" class="intel-thumb">
+              <span class="duration-badge" id="intel-duration">00:00</span>
+            </div>
+            <div class="intel-details-col">
+              <h4 id="intel-title" class="intel-title">Original Title</h4>
+              <p class="intel-views" id="intel-views">0 views</p>
+              <div class="tags-cloud" id="intel-tags-cloud"></div>
+              <p id="intel-metadata-status" role="status"></p>
+              <details open><summary>Original description</summary><p id="intel-description" style="white-space:pre-wrap"></p></details>
+              <details><summary>Published chapters</summary><ul id="intel-chapters"></ul></details>
+              <div class="alt-titles-box">
+                <h5>Source title variants</h5>
+                <div class="alt-titles-list" id="intel-alt-titles" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transcript-preview-box" style="margin-top: 18px;">
+            <h4 id="intel-transcript-heading">Source transcript or notes</h4>
+            <div class="transcript-scroll" id="intel-transcript-text"></div>
+          </div>
+
+          <!-- Step 1 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 1 Complete</span>
+              <h4 class="gate-title">Competitor Intel Ready</h4>
+              <p class="gate-desc">Review available metadata, reference imagery, and the transcript source before continuing.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step2">Continue to narration</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: RECREATE METADATA & AI THUMBNAIL REPLICA -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step2-metadata"><div class="mxstage"><b>02 / 15</b>Set the promise of the video and compare cover ideas.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="palette" data-mt-size="16"></span> Step 2: Recreate Title, Tags, Description & AI Thumbnail Replica</h3>
+            <span class="header-desc">Review the angle and publication details extracted from the validated narration.</span>
+          </div>
+
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Script-based packaging • Title, description, tags, and thumbnail</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step2')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(2, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <p id="script-package-angle" role="status" aria-live="polite">Validate your narration to create its angle and packaging.</p>
+
+          <!-- Active Twisted Metadata Display & Editor -->
+          <div class="twisted-details-box" style="background:rgba(23,23,23,0.6); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:16px; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label style="font-size:12px; font-weight:700; color:#38bdf8; text-transform:uppercase;"><span data-mt-icon="target" data-mt-size="15"></span> Active Recreated Title</label>
+              <button class="btn-mini" onclick="copyTwistedTitle()" style="background:#0284c7; color:#fff;"><span data-mt-icon="copy" data-mt-size="14"></span> Copy Title</button>
+            </div>
+            <input type="text" id="twisted-title-input" class="flow-input" style="font-weight:700; font-size:14px; margin-bottom:14px;">
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label style="font-size:12px; font-weight:700; color:#38bdf8; text-transform:uppercase;">Description from the Script</label>
+              <button class="btn-mini" onclick="copyTwistedDescription()" style="background:#0284c7; color:#fff;"><span data-mt-icon="copy" data-mt-size="14"></span> Copy Description</button>
+            </div>
+            <textarea id="twisted-desc-input" class="flow-input" style="height:100px; font-size:12px; line-height:1.5; margin-bottom:14px; resize:vertical;"></textarea>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label style="font-size:12px; font-weight:700; color:#38bdf8; text-transform:uppercase;">Tags from the Script</label>
+              <button class="btn-mini" onclick="copyTwistedTags()" style="background:#0284c7; color:#fff;"><span data-mt-icon="copy" data-mt-size="14"></span> Copy Tags</button>
+            </div>
+            <div id="twisted-tags-cloud" class="tags-cloud" style="margin-bottom:8px;"></div>
+          </div>
+
+          <!-- AI Thumbnail Studio Box -->
+          <div class="ai-thumbnail-studio-box" style="background:linear-gradient(135deg, rgba(22,22,22,0.85) 0%, rgba(13,13,13,0.95) 100%); border:1px solid rgba(44,44,44,0.28); border-radius:14px; padding:18px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; gap:12px; flex-wrap:wrap;">
+              <div>
+                <h4 style="margin:0; font-size:15px; color:#2c2c2c;"><span data-mt-icon="palette" data-mt-size="16"></span> Next-Gen 2.0 Upgraded Reference Thumbnail Studio</h4>
+                <p style="margin:4px 0 0 0; font-size:12px; color:#a2a2a2;">The thumbnail brief comes from a scene in the validated script.</p>
+              </div>
+              <span class="badge-pill" id="ai-thumb-badge-preview" style="background:rgba(245,158,11,0.2); color:#fbbf24; border:1px solid rgba(245,158,11,0.5); font-weight:800; padding:4px 12px; border-radius:12px; font-size:11px;">
+                
+              </span>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 200px 1fr auto; gap:12px; align-items:center; margin-bottom:12px;">
+              <div style="aspect-ratio:16/9; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); background:#070707; position:relative;">
+                <img id="step2-ref-thumb-img" src="" alt="Reference Thumbnail" style="width:100%; height:100%; object-fit:cover; display:none;">
+                <span id="step2-ref-thumb-ph" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:11px; color:#727272;">Ref Thumbnail</span>
+              </div>
+              <textarea id="ai-thumb-prompt-input" class="flow-input" style="height:88px; font-size:12px; resize:none;"></textarea>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="flow-btn-primary glow-gold" id="btn-queue-thumb-flow" style="white-space:nowrap; padding:8px 16px; font-size:12px;">
+                  <span data-mt-icon="pipeline" data-mt-size="14"></span> Queue AI Thumbnail to Flow
+                </button>
+                <button class="btn-mini" id="btn-copy-thumb-prompt" onclick="copyAiThumbPrompt()" style="background:#3f3f3f; color:#fff; padding:6px 12px; font-size:11px;">
+                  <span data-mt-icon="copy" data-mt-size="14"></span> Copy Prompt
+                </button>
+              </div>
+            </div>
+            <div id="thumb-concepts-row" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+
+            <!-- 3D Text Badge Studio & 3 A/B Variations -->
+            <div class="thumb-ab-studio-box" style="margin-top:16px; background:rgba(23,23,23,0.9); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <h4 style="margin:0; font-size:14px; color:#fbbf24; display:flex; align-items:center; gap:6px;">
+                    <span><span data-mt-icon="pipeline" data-mt-size="14"></span> 3D Text Badge Studio & 3 A/B Variations</span>
+                  </h4>
+                  <p style="margin:2px 0 0 0; font-size:11px; color:#a1a1a1;">Renders 3 psychology-backed high-CTR thumbnail variants using local Pillow 3D badges.</p>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-mini" onclick="setThumbBadgePreset('UNTOLD TRUTH', 'gold')" style="background:rgba(245,158,11,0.2); color:#fbbf24; border:1px solid #f59e0b;">Gold: UNTOLD TRUTH</button>
+                  <button type="button" class="btn-mini" onclick="setThumbBadgePreset('WHAT REALLY HAPPENED', 'cyan')" style="background:rgba(6,182,212,0.2); color:#38bdf8; border:1px solid #06b6d4;">Cyan: WHAT REALLY HAPPENED</button>
+                  <button type="button" class="btn-mini" onclick="setThumbBadgePreset('DO NOT IGNORE', 'warning')" style="background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid #ef4444;">Warning: DO NOT IGNORE</button>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:center; margin-bottom:14px;">
+                <input type="text" id="custom-thumb-badge-input" class="flow-input" value="UNTOLD TRUTH" placeholder="Enter 3D Badge Text (e.g. THE DARK SECRET)..." style="font-weight:700;">
+                <button type="button" class="flow-btn-primary glow-gold" id="btn-generate-ab-thumbnails" style="padding:9px 18px; font-size:12px; white-space:nowrap;">
+                  <span data-mt-icon="pipeline" data-mt-size="14"></span> Generate 3 A/B Variants
+                </button>
+              </div>
+
+              <!-- 3 A/B Variants Preview Cards -->
+              <div id="ab-thumbnails-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+                <div class="ab-thumb-card" id="ab-card-gold" style="background:rgba(40,40,40,0.6); border:1px solid rgba(245,158,11,0.3); border-radius:8px; overflow:hidden; padding:10px;">
+                  <div style="font-size:11px; font-weight:700; color:#fbbf24; margin-bottom:6px;">Variant A • Amber Gold (Curiosity)</div>
+                  <div style="aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; position:relative; margin-bottom:8px;">
+                    <img id="img-thumb-var-a" src="" alt="Variant A" style="width:100%; height:100%; object-fit:cover; display:none;">
+                    <div id="ph-thumb-var-a" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#727272;">Ready to generate</div>
+                  </div>
+                  <button type="button" class="btn-mini" onclick="selectPrimaryThumbnail('gold')" style="width:100%; background:#f59e0b; color:#000; font-weight:700;">Set as Primary</button>
+                </div>
+
+                <div class="ab-thumb-card" id="ab-card-cyan" style="background:rgba(40,40,40,0.6); border:1px solid rgba(6,182,212,0.3); border-radius:8px; overflow:hidden; padding:10px;">
+                  <div style="font-size:11px; font-weight:700; color:#38bdf8; margin-bottom:6px;">Variant B • Neon Cyan (Direct Truth)</div>
+                  <div style="aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; position:relative; margin-bottom:8px;">
+                    <img id="img-thumb-var-b" src="" alt="Variant B" style="width:100%; height:100%; object-fit:cover; display:none;">
+                    <div id="ph-thumb-var-b" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#727272;">Ready to generate</div>
+                  </div>
+                  <button type="button" class="btn-mini" onclick="selectPrimaryThumbnail('cyan')" style="width:100%; background:#06b6d4; color:#000; font-weight:700;">Set as Primary</button>
+                </div>
+
+                <div class="ab-thumb-card" id="ab-card-warning" style="background:rgba(40,40,40,0.6); border:1px solid rgba(239,68,68,0.3); border-radius:8px; overflow:hidden; padding:10px;">
+                  <div style="font-size:11px; font-weight:700; color:#fca5a5; margin-bottom:6px;">Variant C • Crimson Warning (Urgency)</div>
+                  <div style="aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; position:relative; margin-bottom:8px;">
+                    <img id="img-thumb-var-c" src="" alt="Variant C" style="width:100%; height:100%; object-fit:cover; display:none;">
+                    <div id="ph-thumb-var-c" style="height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#727272;">Ready to generate</div>
+                  </div>
+                  <button type="button" class="btn-mini" onclick="selectPrimaryThumbnail('warning')" style="width:100%; background:#ef4444; color:#fff; font-weight:700;">Set as Primary</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 2 Complete</span>
+              <h4 class="gate-title">Metadata & Thumbnail Approved</h4>
+              <p class="gate-desc">Write and validate the script in Step 3. Return here to review its packaging.</p>
+            </div>
+            <button class="btn-mini" type="button" id="refresh-script-packaging">Generate metadata from current script</button>
+            <button class="gate-btn-approve" id="btn-proceed-to-step3">
+              Approve & Proceed to Step 3: Script Generation </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: VIRAL SCRIPT WITH DURATION LOCK -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step3-script"><div class="mxstage"><b>03 / 15</b>Read the narration aloud and validate the script.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="edit" data-mt-size="16"></span> Step 3: Viral Script Generator with Duration Lock</h3>
+            <span class="header-desc">Calculates target word count (140 WPM) and strictly locks script length within ±10% margin.</span>
+          </div>
+
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Script Architecture • Replicates URL Hook, Video Theme, Source WPM &amp; ±10% Duration Lock With Complete Sentences</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step3')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(3, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-col">
+              <label>Target Tone / Style:</label>
+              <select id="rewrite-tone" class="flow-select">
+                <option value="high-energy">High-Energy Viral YouTube Hook</option>
+                <option value="documentary">Deep-Dive Documentary</option>
+                <option value="mystery">Mystery & Thriller Storytelling</option>
+                <option value="educational">Fast Educational / Infotainment</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>Language:</label>
+              <select id="rewrite-lang" class="flow-select">
+                <option value="English">English</option>
+                <option value="Spanish">Spanish</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Urdu">Urdu</option>
+                <option value="German">German</option>
+                <option value="French">French</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>Competitor Duration Lock (±10% Window):</label>
+              <select id="rewrite-duration" class="flow-select">
+                <option value="auto" selected>Auto-Lock to Competitor Duration (±10%)</option>
+                <option value="15">15 Seconds (Two-Scene Short)</option>
+                <option value="60">60 Seconds (Shorts / Reel)</option>
+                <option value="120">2 Minutes</option>
+                <option value="300">5 Minutes</option>
+                <option value="600">10 Minutes</option>
+                <option value="1200">20 Minutes</option>
+              </select>
+            </div>
+            <div class="control-col align-bottom">
+              <button class="flow-btn-glow" id="btn-generate-script"><span data-mt-icon="sparkles" data-mt-size="14"></span> Generate Viral Script</button>
+            </div>
+          </div>
+
+          <!-- Duration Lock & 0-3s Hook Rate KPI Monitor -->
+          <div style="display:flex; gap:12px; align-items:center; margin: 14px 0; flex-wrap:wrap;">
+            <div class="pacing-lock-pill" id="script-pacing-pill">
+              <span><span data-mt-icon="target" data-mt-size="15"></span> Duration Target:</span> <span id="script-target-pacing-text">Auto (140 WPM ±10%)</span>
+            </div>
+            <div class="pacing-lock-pill" style="border-color: rgba(245,158,11,0.4); color:#fbbf24; background: rgba(245,158,11,0.15);">
+              <span><span data-mt-icon="pipeline" data-mt-size="14"></span> 0-3s Hook Rate KPI:</span> <span>Pattern Interrupt + Curiosity Gap</span>
+            </div>
+            <span style="font-size:12px; color:#a1a1a1;" id="script-word-count-display">0 words (Pacing: 0:00)</span>
+          </div>
+
+          <div class="editor-split-grid">
+            <div class="editor-col">
+              <h4>Original Competitor Transcript:</h4>
+              <textarea id="script-original-text" class="flow-textarea" placeholder="Original competitor transcript..."></textarea>
+            </div>
+            <div class="editor-col">
+              <h4>New Original Viral Script:</h4>
+              <textarea id="script-new-text" class="flow-textarea highlight-textarea" placeholder="New high-retention script will appear here..."></textarea>
+            </div>
+          </div>
+
+          <!-- Step 3 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 3 Complete</span>
+              <h4 class="gate-title">Script Approved</h4>
+              <p class="gate-desc">Review the narration, then validate its length and complete-sentence cuts.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step4">Validate narration and review packaging</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: SCRIPT SEGMENTATION & STORYBOARD CUTS -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step4-segment"><div class="mxstage"><b>04 / 15</b>Match each shot to one idea.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="film" data-mt-size="16"></span> Step 4: Storyboard Segmentation & Scene Cuts</h3>
+            <span class="header-desc">Fragments the script into dynamic 4-8 second narrative cuts for synchronized visual changes.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Cut Rhythm • Sentence-Clean Cuts Aligned to URL Pacing • Per-Scene Emotion Tags &amp; Camera Angles</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step4')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(4, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <!-- Storyboard Table -->
+          <div class="storyboard-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h4 style="margin:0;">Storyboard Scenes (<span id="storyboard-scene-count">0</span> Scenes):</h4>
+              <span style="font-size:12px; color:#a1a1a1;"><span id="storyboard-average">Average scene length: —</span></span>
+            </div>
+            <div class="table-responsive">
+              <table class="flow-table" id="storyboard-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">Scene</th>
+                    <th style="width: 40%;">Voice Narration Cut</th>
+                    <th style="width: 80px;">Est. Time</th>
+                    <th>Scene Visual Concept</th>
+                    <th style="width: 120px;">Voice Action</th>
+                  </tr>
+                </thead>
+                <tbody id="storyboard-tbody">
+                  <tr><td colspan="5" class="empty-cell">Generate script in Step 3 to populate scene cuts.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Step 4 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 4 Complete</span>
+              <h4 class="gate-title">Scene Cuts Approved</h4>
+              <p class="gate-desc">Every narrative fragment is timed for voiceover synthesis.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step5">
+              Approve & Proceed to Step 5: Voiceover Synthesis </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: NEURAL VOICEOVER & EMOTION PACING -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step5-voice"><div class="mxstage"><b>05 / 15</b>Check every spoken segment.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="mic" data-mt-size="16"></span> Step 5: Neural Voiceover & Emotion Pacing</h3>
+            <span class="header-desc">Synthesize ElevenLabs-grade realistic narration with 9 distinct emotion presets.</span>
+          </div>
+
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Complete Voice AT ONCE + Dynamic Emotion Director • Synthesizes Unbroken Master Narration First, Then Sculpts Per-Scene Emotions Matched to Video Theme</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step5')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(5, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-col">
+              <label>Voice Persona:</label>
+              <select id="voice-persona" class="flow-select">
+                <optgroup id="voice-auto-intl-group" label="Auto-Matched Native Language Voice"></optgroup>
+                <optgroup label="Expressive Neural Storytellers (Realistic)">
+                  <option value="en-US-AndrewMultilingualNeural" selected>Andrew (Warm Expressive Narrative Male - Recommended)</option>
+                  <option value="en-US-BrianMultilingualNeural">Brian (Deep Storyteller Male - ElevenLabs Style)</option>
+                  <option value="en-US-ChristopherNeural">Christopher (Commanding Documentary Male)</option>
+                  <option value="en-US-RogerNeural">Roger (Authoritative Senior Narrator Male)</option>
+                  <option value="en-US-SteffanNeural">Steffan (Professional Studio Broadcast Male)</option>
+                  <option value="en-US-EricNeural">Eric (Authentic Conversational Casual Male)</option>
+                  <option value="en-US-GuyNeural">Guy (High-Energy YouTube Viral Male)</option>
+                </optgroup>
+                <optgroup label="Female Storytellers & Presenters">
+                  <option value="en-US-JennyNeural">Jenny (Natural Storyteller Female)</option>
+                  <option value="en-US-AvaMultilingualNeural">Ava (Cinematic Emotional Female)</option>
+                  <option value="en-US-EmmaMultilingualNeural">Emma (Warm Documentarian Female)</option>
+                  <option value="en-US-AriaNeural">Aria (Vibrant Expressive News Female)</option>
+                  <option value="en-US-MichelleNeural">Michelle (Warm & Friendly Female)</option>
+                </optgroup>
+                <optgroup label="Regional & International">
+                  <option value="en-GB-RyanNeural">Ryan (Sophisticated British Gentleman Male)</option>
+                  <option value="en-AU-WilliamMultilingualNeural">William (Baritone Australian Storyteller Male)</option>
+                  <option value="ur-PK-AsadNeural">Asad (Urdu Expressive Male - Pakistan)</option>
+                  <option value="hi-IN-MadhurNeural">Madhur (Hindi Expressive Male)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>Emotion Preset & Pacing:</label>
+              <select id="voice-emotion" class="flow-select">
+                <option value="Auto-Dynamic Story Arc (Emotional Realism)" selected>Auto-Dynamic Story Arc (Complete Voice + Per-Beat Emotion)</option>
+                <option value="Cinematic Storyteller (ElevenLabs Style)">Cinematic Storyteller (Deep Narrative & Warmth)</option>
+                <option value="Dramatic Documentary (Deep & Intense)">Dramatic Documentary (Deep & Intense Pauses)</option>
+                <option value="Urgent Mystery / Thriller (Suspenseful)">Urgent Mystery / Thriller (Suspenseful)</option>
+                <option value="High-Retention Viral (Fast & Punchy)">High-Retention Viral (Fast, Punchy & Relentless)</option>
+                <option value="Curiosity & Discovery (Vox / Kurzgesagt Explainer)">Curiosity & Discovery (Vox Explainer)</option>
+                <option value="Thoughtful & Deep (Atmospheric)">Thoughtful & Deep (Atmospheric Meditation)</option>
+                <option value="Heartwarming & Inspiring (Gentle Warm Empathy)">Heartwarming & Inspiring (Empathy)</option>
+                <option value="Dark Crime / Investigative (Low Whispered Tension)">Dark Crime / Investigative (Whispered Tension)</option>
+                <option value="Paper Craft Whimsical (Playful, Crisp & Creative)">Playful & Whimsical (Creative Charms)</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>Speech Pacing Rate:</label>
+              <select id="voice-rate" class="flow-select">
+                <option value="0.8">0.8x (Slower)</option>
+                <option value="0.9">0.9x (Relaxed)</option>
+                <option value="1.0" selected>1.0x (Normal)</option>
+                <option value="1.05">1.05x (Brisk)</option>
+                <option value="1.15">1.15x (Fast Shorts Pace)</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>Free TTS Engine:</label>
+              <select id="voice-tts-engine" class="flow-select">
+                <option value="edge_tts" selected>Edge-TTS Neural (Primary · 80+ Languages)</option>
+                <option value="gtts">Google Translate TTS (Backup · 60+ Languages)</option>
+                <option value="sapi5">Windows SAPI5 (Offline Backup)</option>
+              </select>
+            </div>
+            <div class="control-col align-bottom" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="flow-btn-glow" id="btn-generate-audio"><span data-mt-icon="mic" data-mt-size="16"></span> Generate Voiceover</button>
+              <button class="flow-btn-secondary" id="btn-preview-edge-voice" title="Synthesize full emotional Edge-TTS voice + word-level timing JSON for HyperFrames"><span data-mt-icon="volume" data-mt-size="15"></span> Preview Edge-TTS + Word Timings</button>
+              <button class="flow-btn-secondary" id="btn-toggle-tts-compare" type="button" title="Compare all evaluated free open-source and cloud TTS engines"><span data-mt-icon="list" data-mt-size="14"></span> Compare All Free TTS</button>
+            </div>
+          </div>
+
+          <div id="edge-voice-preview-bar" class="glass-card" style="display:none; margin-top:12px; padding:10px 14px; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border:1px solid rgba(56,189,248,0.35);">
+            <audio id="edge-voice-preview-audio" controls style="height:36px; flex:1; min-width:240px;"></audio>
+            <span id="edge-voice-word-info" style="font-size:12px; color:#38bdf8; font-weight:600;"></span>
+          </div>
+
+          <div id="tts-benchmark-card" class="glass-card" style="display:none; margin-top:14px; padding:14px; border:1px solid rgba(56,189,248,0.3); background:rgba(23,23,23,0.72);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+              <div>
+                <h4 style="margin:0; font-size:13px; color:#38bdf8;">Free Multilingual TTS Engines Benchmark (Zero API-Key Cost)</h4>
+                <p style="margin:2px 0 0 0; font-size:11px; color:#a1a1a1;">Microsoft Edge-TTS Neural is active by default as #1 for natural realism, speed, word timings, and 80+ language coverage.</p>
+              </div>
+              <span class="badge-pill" style="background:rgba(45,45,45,0.16); color:#4f4f4f; border:1px solid rgba(45,45,45,0.4); font-size:10px;">Active Primary: Edge-TTS Neural</span>
+            </div>
+            <div class="table-responsive">
+              <table class="flow-table" style="font-size:11px;">
+                <thead>
+                  <tr>
+                    <th>Engine</th>
+                    <th>Languages Covered</th>
+                    <th>Realism</th>
+                    <th>Speed / Footprint</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tts-benchmark-tbody">
+                  <tr><td colspan="5" class="empty-cell">Loading free TTS comparison matrix...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Audio Segments Container -->
+          <div class="audio-segments-list" id="audio-segments-container" style="margin-top: 18px;">
+            <div class="empty-state-box">Click "Generate Voiceover" to synthesize scene audio segments.</div>
+          </div>
+
+          <!-- Step 5 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge" id="voiceover-gate-badge">Step 5 Pending</span>
+              <h4 class="gate-title" id="voiceover-gate-title">Voiceover Required</h4>
+              <p class="gate-desc" id="voiceover-gate-help">Generate verified narration for every scene before continuing.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step6" disabled>
+              Approve & Proceed to Step 6: Consistent Prompts </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6: CONSISTENT VISUAL PROMPTS -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step6-prompts"><div class="mxstage"><b>06 / 15</b>Describe the subject, framing and motion.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="palette" data-mt-size="16"></span> Step 6: Consistent Visual Prompts with Anchors</h3>
+            <span class="header-desc">Enforces persistent protagonist character anchor and environment anchor across all scenes.</span>
+          </div>
+
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Visual Schema • Locks Video Theme, Sampled Art Medium, Thumbnail Palette &amp; Character/Environment Continuity Anchors</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step6')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(6, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <!-- Consistency Anchors Box -->
+          <div style="background:rgba(23,23,23,0.6); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:16px; margin-bottom:16px;">
+            <h4 style="margin:0 0 10px 0; font-size:13px; color:#38bdf8; text-transform:uppercase; letter-spacing:0.5px;">Visual Continuity Anchors</h4>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+              <div>
+                <label style="font-size:11px; font-weight:700; color:#d4d4d4;">Character Consistency Anchor:</label>
+                <input type="text" id="character-anchor-input" class="flow-input" placeholder="Optional subject continuity notes" style="margin-top:4px;">
+              </div>
+              <div>
+                <label style="font-size:11px; font-weight:700; color:#d4d4d4;">Environment Consistency Anchor:</label>
+                <input type="text" id="environment-anchor-input" class="flow-input" placeholder="Optional setting continuity notes" style="margin-top:4px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Selection -->
+          <div class="style-selection-group" id="style-selection-box">
+            <label class="group-label">Select Artistic Visual Style (Auto-Matched to Input Video Frames by Default):</label>
+            <div class="style-chips-grid">
+              <button class="style-chip active" data-style="auto_match">Auto-Match Frames (3D Sketch Default)</button>
+              <button class="style-chip" data-style="3d_sketch">3D Sketch Illustration</button>
+              <button class="style-chip" data-style="stick_figure_dark">2D Stick-Figure (Dark Canvas)</button>
+              <button class="style-chip" data-style="stick_figure_whiteboard">2D Stick-Figure (Whiteboard)</button>
+              <button class="style-chip" data-style="cartoon_2d"><span data-mt-icon="palette" data-mt-size="16"></span> 2D Vector Cartoon</button>
+              <button class="style-chip" data-style="banana">Nano Banana 2.1 (Google Flow)</button>
+              <button class="style-chip" data-style="photorealistic">Photorealistic 8K Hyperrealism</button>
+              <button class="style-chip" data-style="anime">Anime & Manga Cyberpunk</button>
+              <button class="style-chip" data-style="3d"><span data-mt-icon="palette" data-mt-size="16"></span> 3D Pixar / Disney Cinematic</button>
+              <button class="style-chip" data-style="paper_craft"><span data-mt-icon="scissors" data-mt-size="14"></span> Paper Craft & 3D Shadowbox</button>
+              <button class="style-chip" data-style="dark_cinematic">Neo-Noir Dark Cinematic</button>
+            </div>
+          </div>
+
+          <div class="action-row" style="margin: 16px 0;">
+            <button class="flow-btn-glow" id="btn-generate-flow-prompts"><span data-mt-icon="pipeline" data-mt-size="14"></span> Formulate Google Flow Prompts</button>
+          </div>
+
+          <!-- Prompt Cards Grid -->
+          <div class="prompts-grid-section">
+            <h4>Google Flow Scene Prompts (<span id="flow-prompt-count">0</span> Prompts Generated):</h4>
+            <div class="prompts-cards-grid" id="prompts-container">
+              <div class="empty-state-box">Click "Formulate Google Flow Prompts" to generate prompts.</div>
+            </div>
+          </div>
+
+          <!-- Step 6 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 6 Complete</span>
+              <h4 class="gate-title">Visual Prompts Finalized</h4>
+              <p class="gate-desc">Consistent prompts formulated with character and environment continuity.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step7">
+              Approve & Proceed to Step 7: Format & Model Gate </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 7: VISUAL FORMAT & GENERATION MODEL MODAL GATE -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step7-modal"><div class="mxstage"><b>07 / 15</b>Choose a canvas and compatible model.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="settings" data-mt-size="16"></span> Step 7: Visual Format & Generation Model Selector</h3>
+            <span class="header-desc">Select whether you want AI Video or AI Images, select target model, and configure extension autopilot.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Visual Format & Model Gate • Match URL Aspect (16:9 vs 9:16) & Art Medium • 1 Curated Visual Per Scene</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step7')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(7, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div style="background:rgba(23,23,23,0.7); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:24px; max-width:760px; margin:0 auto;">
+            <!-- Format Choice -->
+            <label class="group-label" style="font-size:14px; margin-bottom:12px;">1. Select Generation Media Type:</label>
+            <div class="choice-cards-row" style="margin-bottom:24px;">
+              <label class="choice-card active" data-format="image" id="choice-format-img">
+                <input type="radio" name="visual-format-step7" value="image" checked>
+                <span class="choice-icon"></span>
+                <span class="choice-title">AI Images</span>
+                <span class="choice-sub">Still images in the project aspect ratio</span>
+              </label>
+              <label class="choice-card" data-format="text">
+                <input type="radio" name="visual-format-step7" value="text">
+                <span class="choice-icon"></span>
+                <span class="choice-title">Text to Video</span>
+                <span class="choice-sub">Create one Veo clip from each scene prompt.</span>
+              </label>
+              <label class="choice-card" data-format="ingredients">
+                <input type="radio" name="visual-format-step7" value="ingredients">
+                <span class="choice-icon"></span>
+                <span class="choice-title">Ingredients to Video</span>
+                <span class="choice-sub">Use a generated image as a visual ingredient.</span>
+              </label>
+              <label class="choice-card" data-format="video" id="choice-format-vid">
+                <input type="radio" name="visual-format-step7" value="video">
+                <span class="choice-icon"></span>
+                <span class="choice-title">Image to Video</span>
+                <span class="choice-sub">Generate an image and use it as the opening frame.</span>
+              </label>
+            </div>
+
+            <!-- Model Choice -->
+            <label class="group-label" style="font-size:14px; margin-bottom:12px;">2. Select AI Generation Model:</label>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:24px;">
+              <select id="modal-model-select" aria-label="Generation model" class="flow-select" style="font-size:13px; padding:10px 14px;">
+                <option value="Nano Banana 2.1" selected>Nano Banana 2.1 (Google Flow Default)</option>
+                <option value="Nano Banana 2 Lite">Nano Banana 2 Lite</option>
+                <option value="Imagen 3 Fast">Imagen 3 Fast (legacy)</option>
+              </select>
+              <select id="modal-variants-select" aria-label="Outputs per scene" class="flow-select" style="font-size:13px; padding:10px 14px;">
+                <option value="1" selected>1 Variant per scene (Fastest)</option>
+                <option value="2">2 Variants per scene</option>
+                <option value="4">4 Variants per scene</option>
+              </select>
+            </div>
+            <p id="step7-mode-summary" role="status">Images only · Nano Banana 2.1</p>
+
+            <!-- Delay Pacing -->
+            <label class="group-label" style="font-size:14px; margin-bottom:12px;">3. Autopilot Delay Pacing:</label>
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+              <select id="modal-delay-select" class="flow-select" style="width:200px;">
+                <option value="5">5 Seconds (Fast)</option>
+                <option value="10" selected>10 Seconds (Recommended)</option>
+                <option value="15">15 Seconds (Safe)</option>
+                <option value="25">25 Seconds (Extra Safe)</option>
+              </select>
+              <span style="font-size:12px; color:#a1a1a1;">Ensures Google Flow rate limits are never exceeded.</span>
+            </div>
+
+            <div style="text-align:center;">
+              <button class="flow-btn-glow" id="btn-confirm-step7-settings" style="padding:14px 32px; font-size:14px;">
+                <span data-mt-icon="play" data-mt-size="16"></span><span id="step7-confirm-label">Confirm and queue images</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 8: EXTENSION PUSH & AUTOPILOT -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step8-extension"><div class="mxstage"><b>08 / 15</b>Pair Companion or import footage.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="play" data-mt-size="16"></span> Step 8: Chrome Extension Push & Real-Time Sync</h3>
+            <span class="header-desc">Monitors automated execution in Google Flow sidepanel and tracks live downloads to PC.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Batch Dispatch • Chrome Extension Stealth Queue (6–9s Pacing) • Real-Time Webhook Asset Sync</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step8')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(8, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <label for="step8-output-mode">Scene output</label>
+            <select id="step8-output-mode" class="flow-select">
+              <option value="images">Images only</option>
+              <option value="imported">Use existing MP4 clips</option>
+              <option value="text">Text → Video (Veo 3.1 Lite)</option>
+              <option value="video">Frames to Video (Veo 3.1 Lite)</option>
+              <option value="ingredients">Ingredients to Video (Veo 3.1 Lite)</option>
+            </select>
+            <label hidden>Video model <select id="step8-video-model" class="flow-select"><option value="Veo 3.1 - Lite">Veo 3.1 Lite</option></select></label>
+            <button id="step8-open-production" type="button" class="flow-btn-primary" hidden>Queue scene images and videos</button>
+            <div id="step8-import-panel" hidden>
+              <p>Select one saved MP4 per scene. Studio verifies the files locally before you continue.</p>
+              <div id="step8-import-files"></div>
+              <button id="step8-import-verify" type="button" class="flow-btn-primary">Import and verify clips</button>
+            </div>
+            <p id="step8-output-note" role="status" hidden></p>
+            <button type="button" class="flow-btn-secondary" id="v8-pair-step8" aria-haspopup="dialog">Connect Flow Companion</button>
+          </div>
+          <!-- Extension Status Banner -->
+          <div class="extension-status-hero">
+            <div class="ext-hero-left">
+              <div class="pulse-ring"></div>
+              <div>
+                <h4 id="ext-hero-status">Extension Bridge Connected</h4>
+                <p id="ext-hero-sub">Chrome Sidepanel is actively processing prompt queue.</p>
+              </div>
+            </div>
+            <div class="ext-hero-actions">
+              <button class="flow-pill-btn" id="btn-hero-open-flow"><span data-mt-icon="globe" data-mt-size="15"></span> 1-Click Launch Flow</button>
+              <button class="flow-pill-btn primary" id="btn-hero-sync"><span data-mt-icon="pipeline" data-mt-size="14"></span> Push All Prompts</button>
+            </div>
+          </div>
+
+          <!-- Autopilot Controls & Stats -->
+          <div class="autopilot-dashboard-grid">
+            <div class="queue-overview-col">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h4 style="margin:0;">Active Scene Queue</h4>
+                <button class="flow-pill-btn" onclick="clearExtensionQueue()" style="font-size:11px; padding:4px 10px; color:#f87171; border-color:#f87171;"><span data-mt-icon="trash" data-mt-size="14"></span> Clear Queue</button>
+              </div>
+
+              <!-- Manual Prompt Addition Bar -->
+              <div class="manual-prompt-box" style="display:flex; gap:8px; margin-bottom:12px; background:rgba(255,255,255,0.04); padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                <input type="text" id="manual-prompt-input" placeholder="Type or paste manual prompt to push..." style="flex:1; padding:7px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.4); color:#fff; font-size:13px;">
+                <select id="manual-media-type" class="flow-select" style="width:105px; padding:6px 8px; font-size:12px;">
+                  <option value="image">Image</option>
+                  <option value="video">Video</option>
+                </select>
+                <button class="flow-btn-primary" onclick="addManualJobToQueue()" style="padding:7px 12px; font-size:12px; white-space:nowrap;"><span data-mt-icon="plus" data-mt-size="14"></span> Add</button>
+                <button class="flow-btn-primary" onclick="addBulkManualJobsToQueue()" style="padding:7px 12px; font-size:12px; white-space:nowrap; background:linear-gradient(135deg, #6f6f6f, #717171);" title="Paste multiple prompts"><span data-mt-icon="layers" data-mt-size="16"></span> Add Bulk</button>
+              </div>
+
+              <div class="queue-table-wrap">
+                <table class="flow-table" id="extension-queue-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Prompt</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th style="min-width:140px;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="extension-queue-tbody">
+                    <tr><td colspan="5" class="empty-cell">No prompts pushed to queue yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="gallery-preview-col">
+              <h4>Captured Assets Gallery (Downloaded to PC)</h4>
+              <div class="assets-gallery-grid" id="flow-assets-gallery">
+                <div class="empty-state-box">Assets generated on Google Flow will appear here as downloaded.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 8 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge" id="step8-gate-badge">Step 8 Asset Check</span>
+              <h4 class="gate-title" id="step8-gate-title">Verify Scene Assets</h4>
+              <p class="gate-desc" id="step8-gate-help">Check the downloaded visuals for this project in Step 9.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step9">
+              Proceed to Step 9: 100% Card Verification Gate </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 9: VISUAL CARD 100% VERIFICATION AUDIT GATE -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step9-verify"><div class="mxstage"><b>09 / 15</b>Check every scene for missing files.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <div>
+                <h3><span data-mt-icon="search" data-mt-size="16"></span> Step 9: Visual Card 100% Verification Audit Gate</h3>
+                <span class="header-desc">Verifies that every scene has a valid visual asset on disk before permitting timeline assembly.</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="flow-btn-glow" id="btn-requeue-missing-cards" style="background:linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important; color:#fff !important; font-size:12px; padding:8px 14px;">
+                  <span data-mt-icon="pipeline" data-mt-size="14"></span> Re-Queue Missing
+                </button>
+                <button class="flow-pill-btn" id="btn-brain-heal-cards" style="border-color:#2c2c2c; color:#2c2c2c; font-weight:700; font-size:12px; padding:8px 14px;">
+                  <span data-mt-icon="sparkles" data-mt-size="15"></span> Brain Auto-Fix (100%)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Theme & Style Card Audit • Physical Asset Disk Verification • 1-Click Auto-Recovery of Missing Cards</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step9')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(9, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <!-- Readiness Bar -->
+          <div style="margin: 16px 0; background:rgba(23,23,23,0.6); padding:14px 18px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:13px; font-weight:700; color:#fafafa;" id="audit-readiness-label">Card Readiness Audit: Checking...</span>
+              <span style="font-size:12px; font-weight:700; color:#4f4f4f;" id="audit-readiness-pct">0%</span>
+            </div>
+            <div class="progress-bar-track" style="height:8px;">
+              <div class="progress-bar-fill" id="audit-readiness-bar" style="width:0%; background:#2d2d2d;"></div>
+            </div>
+          </div>
+
+          <!-- Audit Card Grid -->
+          <div class="audit-cards-grid" id="audit-cards-container">
+            <div class="empty-state-box">Click "Refresh Audit" to inspect local project visual assets.</div>
+          </div>
+
+          <!-- Step 9 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge" id="gate9-badge">Gate Locked</span>
+              <h4 class="gate-title" id="gate9-title">100% Visual Card Verification</h4>
+              <p class="gate-desc" id="gate9-desc">All scene cards must be ready before advancing to timeline merger.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step10">
+              Approve Assets & Proceed to Step 10: Timeline Merger </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 10: TIMELINE MERGER -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step10-merger"><div class="mxstage"><b>10 / 15</b>Match shot lengths to narration.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="sliders" data-mt-size="16"></span> Step 10: Visual & Voice Timeline Merger</h3>
+            <span class="header-desc">Pairs each visual scene to its exact narration timestamp and calculates transition offsets.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Tempo & Timeline Merge • Unbroken Complete Master Voice Sync • Frame-Accurate Cut Pacing</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step10')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(10, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <!-- Merger Matrix Table -->
+          <div class="table-responsive" style="margin-top:16px;">
+            <table class="flow-table" id="timeline-merger-table">
+              <thead>
+                <tr>
+                  <th style="width:60px;">Scene</th>
+                  <th>Visual Asset File</th>
+                  <th>Audio Clip</th>
+                  <th style="width:100px;">Duration</th>
+                  <th style="width:120px;">Timeline Start</th>
+                  <th style="width:120px;">Timeline End</th>
+                </tr>
+              </thead>
+              <tbody id="timeline-merger-tbody">
+                <tr><td colspan="6" class="empty-cell">Complete Steps 4 and 8 to load synchronization timeline.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Step 10 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 10 Complete</span>
+              <h4 class="gate-title">Timeline Synchronization Approved</h4>
+              <p class="gate-desc">Audio-visual timeline offsets and cuts verified.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step11">
+              Approve Timeline & Proceed to Step 11: Visual Effects </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 11: VISUAL EFFECTS & COLOR GRADING -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step11-effects"><div class="mxstage"><b>11 / 15</b>Keep the grade consistent.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="palette" data-mt-size="16"></span> Step 11: Visual Effects & Color Grading</h3>
+            <span class="header-desc">Applies cinematic color transforms, film grain, and letterbox overlays.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Palette & Grade Lock • Theme-Matched Color Grade • 35mm Analog Film Grain • Cinema Letterbox</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step11')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(11, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:16px;">
+            <div class="control-col">
+              <label>CapCut Pro Color Grade &amp; VFX Filter:</label>
+              <select id="effects-lut-select" class="flow-select">
+                <option value="None / Clean Original">None / Clean Original Visuals</option>
+                <option value="CapCut Teal &amp; Orange Cinema" selected>CapCut Teal &amp; Orange Cinema (Blockbuster)</option>
+                <option value="CapCut Glow &amp; Dreamy Halation">CapCut Glow &amp; Dreamy Halation</option>
+                <option value="CapCut Chrome Glitch RGB">CapCut Chrome Glitch RGB Split</option>
+                <option value="CapCut Retro DV / VHS Camcorder">CapCut Retro DV / VHS Camcorder</option>
+                <option value="CapCut Cyber Neon Pulse">CapCut Cyber Neon Pulse</option>
+                <option value="CapCut 35mm Analog Film Grain">CapCut 35mm Analog Film Grain</option>
+                <option value="CapCut Warm Gold Documentary">CapCut Warm Gold Documentary</option>
+                <option value="CapCut Dark Thriller Bleach">CapCut Dark Thriller Bleach</option>
+                <option value="CapCut Noir Silver B&amp;W">CapCut Noir Silver B&amp;W</option>
+                <option value="CapCut HDR Razor Clarity">CapCut HDR Razor Clarity</option>
+                <option value="CapCut Apple Log Studio">CapCut Apple Log Studio</option>
+                <option value="CapCut Sunset Anamorphic Leak">CapCut Sunset Anamorphic Leak</option>
+                <option value="CapCut Moody Obsidian Slate">CapCut Moody Obsidian Slate</option>
+                <option value="Cinemascope 2.39:1 Letterbox">Cinemascope 2.39:1 Letterbox</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>Aspect Framing / Letterbox Overlay:</label>
+              <select id="effects-letterbox-select" class="flow-select">
+                <option value="none" selected>None (Full Frame)</option>
+                <option value="cinemascope">2.39:1 Cinemascope Anamorphic Bars</option>
+                <option value="vignette">Soft Dark Radial Vignette</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Interactive CapCut Visual FX Preset Swatch Strip -->
+          <div style="margin-top:16px;">
+            <div style="font-size:12px; font-weight:700; color:#2c2c2c; margin-bottom:8px;"><span data-mt-icon="sparkles" data-mt-size="14"></span> 1-Click CapCut Effects Swatch Browser (Click to preview &amp; apply):</div>
+            <div id="capcut-fx-cards-grid" class="fx-swatch-grid"></div>
+          </div>
+
+          <!-- Step 11 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 11 Complete</span>
+              <h4 class="gate-title">Visual Styling Approved</h4>
+              <p class="gate-desc">Color grade and framing enhancements are locked.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step12">
+              Approve Effects & Proceed to Step 12: Camera Motion </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 12: CAMERA MOTION & KINETIC HOOK TEXT -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step12-motion"><div class="mxstage"><b>12 / 15</b>Set camera movement and transitions.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="video" data-mt-size="15"></span> Step 12: Camera Motion & 0-3s Kinetic Hook Text</h3>
+            <span class="header-desc">Configures smooth Ken Burns S-curve camera dynamics and 0-3s opening kinetic badges.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Pacing & Motion Curves • 22+ Smooth Ken Burns Paths • 0–3s Viral Hook Typography Overlay</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step12')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(12, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-top:16px;">
+            <div class="control-col">
+              <label>Camera Motion Dynamics:</label>
+              <select id="motion-style-select" class="flow-select">
+                <option value="Dynamic Ken Burns (S-Curve)" selected>25 Ken Burns S-Curve (Smooth Zoom & Pan)</option>
+                <option value="Slow Cinematic Push">Slow Cinematic Push-In</option>
+                <option value="Horizontal Pan Right">Smooth Horizontal Pan Right</option>
+                <option value="Static Precision">Static Precision (No Motion)</option>
+              </select>
+            </div>
+            <div class="control-col">
+              <label>0-3s Opening Kinetic Hook Badge:</label>
+              <input type="text" id="kinetic-badge-text" class="flow-input" placeholder="Optional opening text">
+            </div>
+          </div>
+
+          <!-- Step 12 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 12 Complete</span>
+              <h4 class="gate-title">Camera Motion & Hook Overlay Approved</h4>
+              <p class="gate-desc">Dynamic framing and opening retention hook configured.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step13">
+              Approve Motion & Proceed to Step 13: Background Music </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 13: BACKGROUND MUSIC MIXING & DUCKING -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step13-music"><div class="mxstage"><b>13 / 15</b>Balance voice and music.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="music" data-mt-size="16"></span> Step 13: Soothing Background Music Mixing & Ducking</h3>
+            <span class="header-desc">Mixes background music ducked to -20 dB to -24 dB so narration remains crystal clear.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Theme Soundtrack & -22 dB Ducking • Smooth Crossfades Under Unbroken Emotional Master Voice</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step13')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(13, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:16px;">
+            <div class="control-col">
+              <label>Music Mood / Soundtrack:</label>
+              <select id="bg-music" class="flow-select">
+                <option value="lofi" selected>Lo-Fi Soothing Chill Beats</option>
+                <option value="dark">Dark Ambient Mystery</option>
+                <option value="epic">Epic Cinematic Orchestral</option>
+                <option value="none">None (Pure Narration Only)</option>
+              </select>
+            </div>
+
+            <!-- BGM Ducking Level Slider -->
+            <div class="ducking-control-wrap">
+              <div class="ducking-header-row">
+                <label style="font-size:12px; font-weight:700; color:#38bdf8;">BGM Ducking Level Under Voice:</label>
+                <span class="ducking-db-badge" id="bgm-db-display">-22 dB</span>
+              </div>
+              <input type="range" id="bgm-volume-slider" min="0.04" max="0.12" step="0.01" value="0.08" class="flow-range" style="width:100%; accent-color:#2d2d2d;">
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:#727272;">
+                <span>-24 dB (Subtle)</span>
+                <span>-22 dB (Optimal Default)</span>
+                <span>-20 dB (Audible)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cinematic SFX Sound Design -->
+          <div style="margin-top:20px; background:rgba(23,23,23,0.8); border:1px solid rgba(14,165,233,0.3); border-radius:12px; padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+              <h4 style="margin:0; font-size:14px; color:#38bdf8;"><span data-mt-icon="volume" data-mt-size="15"></span> Cinematic Sound Design & Micro-SFX Engine</h4>
+              <span class="badge-pill" style="background:rgba(14,165,233,0.2); color:#38bdf8; font-size:10px; font-weight:700;">18 Local Studio SFX Included</span>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:14px;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#e7e7e7; cursor:pointer;">
+                <input type="checkbox" id="sfx-hook-boom" style="accent-color:#0284c7; width:16px; height:16px;">
+                <span>0–3s Hook Sub-Boom Impact</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#e7e7e7; cursor:pointer;">
+                <input type="checkbox" id="sfx-transitions" style="accent-color:#0284c7; width:16px; height:16px;">
+                <span>Transition Whooshes (Cuts)</span>
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#e7e7e7; cursor:pointer;">
+                <input type="checkbox" id="sfx-climax-riser" style="accent-color:#0284c7; width:16px; height:16px;">
+                <span><span data-mt-icon="pipeline" data-mt-size="14"></span> Climax Tension Riser</span>
+              </label>
+            </div>
+            <div style="display:flex; align-items:center; gap:16px;">
+              <label style="font-size:12px; color:#a1a1a1; white-space:nowrap;">SFX Master Volume:</label>
+              <input type="range" id="sfx-volume-slider" min="0.10" max="0.70" step="0.05" value="0.35" class="flow-range" style="flex:1; accent-color:#0284c7;">
+              <span id="sfx-volume-display" style="font-size:12px; font-weight:700; color:#38bdf8; min-width:40px;">35%</span>
+            </div>
+          </div>
+
+          <!-- Step 13 Approval Gate -->
+          <div class="approval-gate-banner">
+            <div class="gate-info">
+              <span class="gate-badge">Step 13 Complete</span>
+              <h4 class="gate-title">Audio Ducking Mix Approved</h4>
+              <p class="gate-desc">Background music level locked to -22 dB under voiceover narration.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step14">
+              Approve Mix & Proceed to Step 14: Master Render </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 14: BROADCAST MASTER VIDEO RENDERING -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step14-render"><div class="mxstage"><b>14 / 15</b>Review timing and render a master.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="film" data-mt-size="16"></span> Step 14: Broadcast Master Video Rendering</h3>
+            <span class="header-desc">Full 1080p CRF 18 x264 video rendering with synchronized animated captions.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> Master Prompt:</span>
+            <span class="mp-kpi">Reverse-Engineered Master Broadcast Render • Unbroken Master Voiceover Auto-Mux • NVENC Encode • Kinetic Captions</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step14')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(14, { force: true })"><span data-mt-icon="pipeline" data-mt-size="14"></span> Run Pipeline</button>
+            </div>
+          </div>
+
+          <div id="step14-pro-unlocked" style="margin-top:16px;">
+              <div class="render-config-row">
+                <div class="control-col">
+                  <label>Video Transitions:</label>
+                  <select id="render-transitions" class="flow-select">
+                    <option value="mix" selected>Dynamic Mix Transitions (CapCut Style)</option>
+                    <option value="fade">Smooth Fade / Dissolve</option>
+                    <option value="zoom">Dynamic Push & Zoom</option>
+                  </select>
+                </div>
+                <div class="control-col">
+                  <label>Subtitle Animation Style:</label>
+                  <select id="render-subtitles" class="flow-select">
+                    <option value="hormozi" selected>Alex Hormozi (Bold Pop Yellow & Red)</option>
+                    <option value="mrbeast">MrBeast Viral Comic Glow</option>
+                    <option value="minimal">Minimalist Clean White</option>
+                    <option value="neon">Neon Cyan Glow</option>
+                  </select>
+                </div>
+                <div class="control-col">
+                  <label>Render Engine:</label>
+                  <select id="render-engine" class="flow-select">
+                    <option value="ffmpeg" selected>FFmpeg Broadcast Compositor (Fast)</option>
+                    <option value="hyperframes">HyperFrames HTML5/GSAP Motion Engine</option>
+                  </select>
+                </div>
+                <div class="control-col">
+                  <label>Output Format:</label>
+                  <select id="render-format" class="flow-select">
+                    <option value="mp4" selected>MP4 (H.264 Broadcast)</option>
+                    <option value="webm">WebM (VP9)</option>
+                    <option value="mov">MOV (ProRes / Alpha)</option>
+                    <option value="gif">GIF (Animated Loop)</option>
+                  </select>
+                </div>
+                <div class="control-col align-bottom" style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button class="flow-btn-secondary" id="btn-hyperframes-preview" style="padding:12px 16px;" title="Build and open live interactive HyperFrames HTML5/GSAP composition preview">
+                    <span data-mt-icon="globe" data-mt-size="15"></span> Preview HyperFrames HTML5
+                  </button>
+                </div>
+              </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+            <button class="flow-btn-primary glow-gold smart-btn" id="btn-final-render" style="padding:12px 24px;">
+              <span data-mt-icon="film" data-mt-size="16"></span> Render Broadcast Master Video
+            </button>
+          </div>
+
+          <!-- Pre-Render Viral Preflight Grader + Mobile Feed Thumbnail Safe-Zone (v8.0) -->
+          <div class="preflight-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <h4 style="margin:0; color:#fafafa;">Pre-Render Viral Preflight Audit &amp; Mobile Feed Simulator</h4>
+                <span style="font-size:12px; color:#a2a2a2;">Checks 0–3s hook density, scene pacing, missing media, and YouTube mobile timestamp safe-zone.</span>
+              </div>
+              <button type="button" class="flow-pill-btn" id="btn-run-preflight" style="border-color:#2c2c2c; color:#2c2c2c;"><span data-mt-icon="search" data-mt-size="16"></span> Run Preflight Check</button>
+            </div>
+            <div id="preflight-results-box" style="display:none; margin-top:14px;">
+              <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start;">
+                <div style="flex:1; min-width:240px;">
+                  <div id="preflight-score-badge" style="font-size:20px; font-weight:800; color:#2c2c2c; margin-bottom:6px;">Score: --/100</div>
+                  <ul id="preflight-checks-list" style="margin:0; padding-left:18px; font-size:12px; color:#d4d4d4; line-height:1.6;"></ul>
+                </div>
+                <div class="mobile-thumb-sim">
+                  <img id="preflight-thumb-img" src="" alt="Mobile Feed Safe-Zone Preview">
+                  <span class="mobile-thumb-ts" id="preflight-thumb-ts">03:42</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual-Aspect 9:16 Shorts + Top 3 Shorts Extraction Checkbox -->
+          <div style="margin-top:14px; display:flex; align-items:center; gap:14px; background:rgba(40,40,40,0.5); padding:10px 14px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); flex-wrap:wrap;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#fafafa; cursor:pointer; font-weight:600;">
+              <input type="checkbox" id="chk-export-shorts" style="accent-color:#2d2d2d; width:16px; height:16px;">
+              <span>Also Export 9:16 Vertical Short</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#2c2c2c; cursor:pointer; font-weight:600;">
+              <input type="checkbox" id="chk-extract-viral-shorts" style="accent-color:#2c2c2c; width:16px; height:16px;">
+              <span><span data-mt-icon="scissors" data-mt-size="14"></span> Extract Top 3 Viral Shorts Clips (30–55s)</span>
+            </label>
+          </div>
+
+          <!-- Multi-Stage Render Progress Box -->
+          <div class="render-progress-card" id="render-progress-card" style="display: none; margin-top:20px; background:rgba(23,23,23,0.8); border:1px solid rgba(45,45,45,0.3); border-radius:12px; padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:13px; font-weight:700; color:#fafafa;" id="render-stage-text">Rendering Video: Initializing...</span>
+              <span style="font-size:12px; font-weight:700; color:#2d2d2d;" id="render-pct-text">0%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="render-progress-bar" style="width:0%; background:#2d2d2d;"></div>
+            </div>
+          </div>
+
+          <!-- Step 14 Approval Gate -->
+          <div class="approval-gate-banner" id="gate14-banner" style="display: none;">
+            <div class="gate-info">
+              <span class="gate-badge">Step 14 Complete</span>
+              <h4 class="gate-title">Master Video Rendered!</h4>
+              <p class="gate-desc">Broadcast 1080p MP4 file successfully written to disk.</p>
+            </div>
+            <button class="gate-btn-approve" id="btn-proceed-to-step15">
+              Proceed to Step 15: Final Packaging & Delivery </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 15: FINAL PACKAGING & PC DELIVERY -->
+      <section class="tab-pane pipeline-step-pane" id="tab-step15-delivery"><div class="mxstage"><b>15 / 15</b>Play the export and verify delivery.</div>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="layers" data-mt-size="18"></span> Step 15: Final Packaging &amp; PC Delivery</h3>
+            <span class="header-desc">Complete release package formatted for immediate playback or YouTube publishing.</span>
+          </div>
+
+          <!-- Master Prompt Directives Banner -->
+          <div class="master-prompt-banner">
+            <span class="mp-label"><span data-mt-icon="crown" data-mt-size="14"></span> System Directive</span>
+            <span class="mp-kpi">Turnkey Release Bundle · 1080p/4K MP4 + Thumbnail + Unique-Angle SEO Metadata Package</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-view-mp" onclick="openMasterPromptsModal('step15')">Inspect Formula</button>
+              <button type="button" class="btn-run-mp" onclick="executeStepMasterPromptPipeline(15, { force: true })">Run Step</button>
+            </div>
+          </div>
+
+          <!-- Delivery Bundle Card -->
+          <div style="background:rgba(23,23,23,0.72); border:1px solid rgba(56,189,248,0.28); border-radius:14px; padding:22px; margin-top:16px;">
+            <div style="display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap;">
+              <!-- Thumbnail Box -->
+              <div style="width:288px; aspect-ratio:16/9; background:#070707; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); position:relative;">
+                <img id="delivery-thumb-img" src="" alt="Master Thumbnail" style="width:100%; height:100%; object-fit:cover;">
+                <span style="position:absolute; bottom:6px; right:6px; background:rgba(8,8,8,0.82); color:#e7e7e7; font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; border:1px solid rgba(255,255,255,0.12);">Master Export</span>
+              </div>
+
+              <!-- Metadata Info -->
+              <div style="flex:1; min-width:280px;">
+                <h3 id="delivery-project-title" style="margin:0 0 6px 0; color:#fafafa; font-size:18px;">Project Title</h3>
+                <p style="margin:0 0 12px 0; font-family:'Fira Code', monospace; font-size:11.5px; color:#a1a1a1;" id="delivery-folder-path">Awaiting active project output folder...</p>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+                  <span class="audit-status-pill ready"><span data-mt-icon="checkCircle" data-mt-size="12"></span> final_video.mp4</span>
+                  <span class="audit-status-pill ready" id="delivery-pill-short" style="display:none; background:rgba(6,182,212,0.18); border-color:#06b6d4; color:#38bdf8;"><span data-mt-icon="checkCircle" data-mt-size="12"></span> final_short_9x16.mp4</span>
+                  <span class="audit-status-pill ready"><span data-mt-icon="checkCircle" data-mt-size="12"></span> thumbnail.jpg</span>
+                  <span class="audit-status-pill ready"><span data-mt-icon="checkCircle" data-mt-size="12"></span> metadata.txt</span>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button class="flow-btn-glow" id="delivery-btn-play" style="padding:10px 18px; font-size:13px; display:inline-flex; align-items:center; gap:7px;">
+                    <span data-mt-icon="play" data-mt-size="14"></span> Play Master Video
+                  </button>
+                  <button class="flow-pill-btn" id="delivery-btn-play-short" style="padding:10px 16px; font-size:13px; display:none; background:rgba(6,182,212,0.15); border-color:#06b6d4; color:#38bdf8; align-items:center; gap:6px;">
+                    <span data-mt-icon="video" data-mt-size="14"></span> Play 9:16 Short
+                  </button>
+                  <button class="flow-btn-primary" id="delivery-btn-youtube" style="padding:10px 18px; font-size:13px; background:linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); border-color:#f87171; box-shadow:0 0 12px rgba(239,68,68,0.3); font-weight:700; display:inline-flex; align-items:center; gap:7px;">
+                    <span data-mt-icon="youtube" data-mt-size="15"></span> Publish to YouTube
+                  </button>
+                  <button class="flow-pill-btn" id="delivery-btn-folder" style="padding:10px 16px; font-size:13px; display:inline-flex; align-items:center; gap:6px;">
+                    <span data-mt-icon="folder" data-mt-size="14"></span> Open Folder
+                  </button>
+                  <button class="flow-pill-btn" onclick="copyTwistedBundle()" style="padding:10px 16px; font-size:13px; display:inline-flex; align-items:center; gap:6px;">
+                    <span data-mt-icon="copy" data-mt-size="14"></span> Copy SEO Bundle
+                  </button>
+                  <button class="flow-pill-btn primary" id="delivery-btn-return-hub" style="padding:10px 16px; font-size:13px; display:inline-flex; align-items:center; gap:6px;">
+                    <span data-mt-icon="hub" data-mt-size="14"></span> Studio Hub
+                  </button>
+                </div>
+
+                <!-- Extracted Top 3 Viral Shorts & Multi-Language Auto-Dubbing -->
+                <div id="delivery-pro-unlocked" style="margin-top:14px;">
+                    <div id="delivery-viral-shorts-box" style="display:none; padding:12px; border-radius:10px; background:rgba(44,44,44,0.06); border:1px solid rgba(44,44,44,0.25);">
+                      <strong style="font-size:12px; color:#2c2c2c;"><span data-mt-icon="scissors" data-mt-size="14"></span> Extracted Top Viral Shorts Clips (9:16 Vertical):</strong>
+                      <div id="delivery-viral-shorts-list" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+                    </div>
+
+                    <div style="margin-top:8px; padding:12px 14px; border-radius:10px; background:rgba(113,113,113,0.08); border:1px solid rgba(113,113,113,0.3); display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                      <strong style="font-size:12px; color:#dadada;">1-Click Global Auto-Dubbing:</strong>
+                      <select id="dub-target-lang" class="flow-select" style="width:auto; min-width:170px; padding:6px 10px; font-size:12px;">
+                        <option value="Spanish">Spanish</option>
+                      </select>
+                      <button class="flow-pill-btn" id="btn-run-auto-dub" style="border-color:#717171; color:#dadada; font-size:12px;"><span data-mt-icon="mic" data-mt-size="16"></span> Dub &amp; Render Language</button>
+                      <span id="dub-status-msg" style="font-size:11px; color:#a2a2a2;"></span>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS & KEYS -->
+      <section class="tab-pane" id="tab-settings">
+        <section class="glass-card bulk-workspace" id="studio-account">
+          <header class="card-header"><h3>Local Studio profile</h3></header><p class="mt-help"><a href="https://megtube.com/access/?intent=login" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Sign in on MegTube.com</a> · <a href="https://megtube.com/dashboard/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Account</a><br>Website sign-in is separate from local pairing.</p>
+          <p><strong>Local Free · $0</strong></p>
+          <p>The local studio is available without a subscription. Hosted generation uses the allowances of your connected providers.</p>
+          <p id="studio-google-profile" hidden></p>
+          <a class="flow-btn-secondary" id="studio-google-sign-in" href="/api/studio-account/google/start" hidden>Sign in with Google</a>
+          <button class="flow-btn-secondary" type="button" data-account-action="sign-out" hidden>Sign out</button>
+          <button class="flow-btn-secondary" type="button" data-account-action="forget" hidden>Remove profile from this PC</button>
+          <form id="studio-local-profile" class="bulk-workspace-form" hidden>
+            <label>Email <input name="email" type="email" autocomplete="username" class="flow-input" required></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" class="flow-input" minlength="12" maxlength="200" required></label>
+            <label class="flow-checkbox"><input name="create" type="checkbox"> Create a local profile</label>
+            <button type="submit" class="flow-btn-secondary">Continue with a local profile</button>
+          </form>
+          <p id="studio-account-status" role="status" aria-live="polite"></p>
+        </section>
+        <div class="glass-card">
+          <div class="card-header">
+            <h3><span data-mt-icon="settings" data-mt-size="16"></span> Settings & API Configuration</h3>
+            <span class="header-desc">Manage API Keys, AI Brain LLM Providers, and Bridge Connection Ports.</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-col">
+              <h4><span data-mt-icon="sparkles" data-mt-size="15"></span> AI Brain Provider & Model</h4>
+              <div class="form-group">
+                <label>Provider:</label>
+                <select id="cfg-provider" class="flow-select">
+                  <option value="openrouter">OpenRouter (Free / Paid Models)</option>
+                  <option value="openai">OpenAI Official</option>
+                  <option value="google">Google Gemini Official</option>
+                  <option value="custom">Custom AI API / Local Endpoint (OpenAI-Compatible)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>AI Model Identifier:</label>
+                <input type="text" id="cfg-model" class="flow-input" value="openrouter/free" placeholder="e.g. openrouter/free, google/gemma-4-31b-it:free, gpt-4o-mini">
+              </div>
+              <div class="form-group">
+                <label>Custom API Base URL (Optional — Auto-filled for OpenRouter/Gemini):</label>
+                <input type="text" id="cfg-base-url" class="flow-input" placeholder="https://openrouter.ai/api/v1 (or any OpenAI-compatible API URL)">
+              </div>
+              <div class="form-group">
+                <label>API Key:</label>
+                <input type="password" id="cfg-openai-key" class="flow-input" placeholder="sk-or-... or any AI API key">
+              </div>
+              <div class="form-group" style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="flow-btn-secondary" id="btn-test-brain" style="padding:8px 14px;"><span data-mt-icon="sparkles" data-mt-size="15"></span> Test AI Brain Connection</button>
+                <span id="brain-test-status" style="font-size:12px; color:#a1a1a1;"></span>
+              </div>
+              <div class="form-group">
+                <label>YouTube Data API v3 Key (Optional):</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="password" id="cfg-youtube-key" class="flow-input" placeholder="AIzaSy... (Enables official YouTube API)">
+                  <button type="button" class="btn-mini" id="btn-toggle-yt-key" style="background:#535353; color:#fff; padding:6px 10px;">Show</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-col">
+              <h4>Connection & Integrations</h4>
+              <div class="form-group">
+                <label>Daemon HTTP Port:</label>
+                <input type="number" id="cfg-port" class="flow-input" value="8765" readonly>
+              </div>
+              <div class="form-group">
+                <label>Chrome Extension Root Path:</label>
+                <input type="text" id="cfg-ext-path" class="flow-input" value="" placeholder="Resolved dynamically from /api/settings" readonly>
+              </div>
+              <div class="form-group">
+                <label>Pexels Stock API Key (Optional):</label>
+                <input type="password" id="cfg-pexels-key" class="flow-input" placeholder="Enter Pexels API Key">
+              </div>
+              <div class="form-group">
+                <button class="flow-btn-glow" id="btn-save-settings">Save All Settings</button>
+              </div>
+              <div style="margin-top:14px; padding:12px; border-radius:10px; background:rgba(44,44,44,0.06); border:1px solid rgba(44,44,44,0.25);">
+                <h4 style="margin:0 0 6px 0; color:#38bdf8;"><span data-mt-icon="mcp" data-mt-size="15"></span> MCP Server &amp; AI Client Installer (16 Tools)</h4>
+                <p style="margin:0 0 8px 0; font-size:12px; color:#a1a1a1;">Auto-configure MegTube MCP (including HyperFrames HTML5/GSAP + Edge-TTS) across 8 AI agents or open the full MCP Agent Hub tab.</p>
+                <div id="mcp-clients-list" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="flow-btn-glow" id="btn-install-mcp-all" style="padding:8px 14px; font-size:12px;"><span data-mt-icon="pipeline" data-mt-size="14"></span> 1-Click Install MCP</button>
+                  <button type="button" class="flow-btn-secondary" id="btn-copy-mcp-json" style="padding:8px 12px; font-size:12px;"><span data-mt-icon="copy" data-mt-size="14"></span> Copy MCP JSON</button>
+                </div>
+                <div id="mcp-install-status" style="margin-top:6px; font-size:11px; color:#a1a1a1;"></div>
+              </div>
+              <div style="margin-top:12px; padding:12px; border-radius:10px; background:rgba(114,114,114,0.08); border:1px solid rgba(114,114,114,0.28);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                  <h4 style="margin:0; color:#999999;"><span data-mt-icon="film" data-mt-size="15"></span> HyperFrames HTML5/GSAP &amp; Edge-TTS Runtime</h4>
+                  <span id="hf-status-badge" style="font-size:11px; padding:3px 8px; border-radius:999px; background:rgba(161,161,161,0.18); color:#e7e7e7;">Checking...</span>
+                </div>
+                <p id="hf-status-detail" style="margin:0 0 8px 0; font-size:12px; color:#a1a1a1;">Inspecting local Node, Chrome, FFmpeg, HyperFrames CLI, and Edge-TTS 7.3+ runtime...</p>
+                <button type="button" class="flow-btn-secondary" id="btn-install-hyperframes" style="padding:8px 14px; font-size:12px;"><span data-mt-icon="refresh" data-mt-size="14"></span> Verify / Install HyperFrames Runtime</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DEDICATED MULTI-AGENT MCP HUB -->
+      <section class="tab-pane" id="tab-mcp-hub">
+        <div class="glass-card">
+          <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3><span data-mt-icon="mcp" data-mt-size="18"></span> Multi-Agent MCP Hub &amp; Relocation-Safe Launcher</h3>
+              <span class="header-desc">Separate per-agent integrations for Claude Code, OpenClaude, Antigravity, Cursor, Claude Desktop, Windsurf, Codex &amp; VS Code.</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="audit-status-pill" id="mcp-hub-tier-pill">Tier: Checking...</span>
+              <button type="button" class="flow-btn-glow" id="btn-mcp-hub-probe" style="padding:8px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px;"><span data-mt-icon="terminal" data-mt-size="14"></span> Test Live Handshake</button>
+              <button type="button" class="flow-pill-btn" id="btn-mcp-hub-install-all" style="padding:8px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px;"><span data-mt-icon="pipeline" data-mt-size="14"></span> Install All Agents</button>
+            </div>
+          </div>
+
+          <div class="mcp-hub-spec-box" id="mcp-hub-runtime-spec">
+            Connect MegTube directly to your AI coding assistant (Claude, Cursor, Antigravity, OpenClaude, Muse AI, Windsurf, Codex, VS Code).
+          </div>
+
+          <div id="mcp-hub-unlocked-surface">
+            <div id="mcp-hub-agents-grid" class="mcp-hub-agents-grid"></div>
+
+            <div class="mcp-hub-lower-grid">
+              <div class="glass-subcard">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <h4 style="margin:0; font-size:13px; color:#38bdf8; display:flex; align-items:center; gap:6px;"><span data-mt-icon="terminal" data-mt-size="14"></span> Relocation-Safe Config Snippets</h4>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn-mini mcp-snip-tab active" data-snip="json">JSON</button>
+                    <button type="button" class="btn-mini mcp-snip-tab" data-snip="muse_json">Muse AI</button>
+                    <button type="button" class="btn-mini mcp-snip-tab" data-snip="vscode">VS Code</button>
+                    <button type="button" class="btn-mini mcp-snip-tab" data-snip="codex_toml">Codex TOML</button>
+                    <button type="button" class="btn-mini" id="btn-copy-active-mcp-snip">Copy</button>
+                  </div>
+                </div>
+                <pre id="mcp-hub-snippet-pre" class="mcp-snippet-code"></pre>
+              </div>
+
+              <div class="glass-subcard">
+                <h4 style="margin:0 0 8px 0; font-size:13px; color:#999999; display:flex; align-items:center; gap:6px;"><span data-mt-icon="sliders" data-mt-size="14"></span> Registered MCP Tools (16 Tools)</h4>
+                <div id="mcp-hub-tools-grid" class="mcp-tools-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div class="web-modal-backdrop" id="web-video-modal">
+    <div class="web-modal-dialog" style="max-width: 880px;">
+      <div class="web-modal-header">
+        <h3 id="modal-video-title" style="margin:0; font-size:16px; color:#fafafa;">Master Video Player</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-video-modal" aria-label="Close"><span data-mt-icon="close" data-mt-size="16"></span></button>
+      </div>
+      <div class="web-modal-body" style="padding:16px;">
+        <video id="modal-video-player" controls style="width:100%; aspect-ratio:16/9; background:#000; border-radius:8px;" autoplay></video>
+        <p id="modal-video-path" style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#727272; margin:8px 0 0 0; word-break:break-all;"></p>
+      </div>
+      <div class="web-modal-footer">
+        <button class="flow-pill-btn" id="btn-modal-open-folder"><span data-mt-icon="folder" data-mt-size="14"></span> Open Folder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE PROJECT MODAL -->
+  <div class="web-modal-backdrop" id="web-delete-modal">
+    <div class="web-modal-dialog" style="max-width: 480px;">
+      <div class="web-modal-header">
+        <h3 style="margin:0; font-size:16px; color:#f43f5e;">Delete Project?</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-delete-modal" aria-label="Close"><span data-mt-icon="close" data-mt-size="16"></span></button>
+      </div>
+      <div class="web-modal-body" style="padding:20px;">
+        <p style="color:#d4d4d4; font-size:13px; line-height:1.5;">Are you sure you want to permanently delete <strong id="modal-delete-project-name" style="color:#fff;">this project</strong>? This will remove all files from your disk.</p>
+      </div>
+      <div class="web-modal-footer">
+        <button class="flow-btn-secondary" id="btn-cancel-delete">Cancel</button>
+        <button class="flow-btn-primary" id="btn-confirm-delete" style="background:#dc2626; border-color:#ef4444;">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTER PROMPTS SUITE MODAL -->
+  <div class="web-modal-backdrop" id="web-master-prompts-modal">
+    <div class="web-modal-dialog" style="max-width: 920px; max-height: 85vh; display: flex; flex-direction: column;">
+      <div class="web-modal-header" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(23,23,23, 0.95) 100%);">
+        <div>
+          <h3 style="margin:0; font-size:16px; color:#fbbf24; display:flex; align-items:center; gap:8px;">
+            <span data-mt-icon="crown" data-mt-size="14"></span> MegTube AI 8.0 Master Prompts & Viral Directives Hub
+          </h3>
+          <span style="font-size:11px; color:#a1a1a1;">Active system prompts and formulas driving maximum retention (>70% Hook Rate)</span>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-master-prompts-modal" aria-label="Close"><span data-mt-icon="close" data-mt-size="16"></span></button>
+      </div>
+      <div class="web-modal-body" style="padding:18px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px;">
+        
+        <!-- MP Step 1 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(6,182,212,0.3); border-radius:10px; padding:14px;" id="mp-section-step1">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#06b6d4; font-size:13px;"><span data-mt-icon="hub" data-mt-size="16"></span> Step 1: Competitor Intel & Reverse-Engineering Master Formula</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step1')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step1" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">You are the MaxTube Master YouTube Video Reverse-Engineering System.
+Forensically reverse-engineer EVERY element of the pasted YouTube URL:
+1. Title DNA: Extract hook formula, triggers (numbers, warnings, questions), core entities, and character budget.
+2. Description SEO DNA: Extract 150-char search fold hook, chapters/timestamps, and domain keywords without sponsor spam.
+3. Tags DNA: Combine competitor seed tags + long-tail queries matched to video format (no false #shorts on long-form).
+4. Thumbnail Forensics: Map focal layout quadrant, brightness/contrast mood, dominant color swatches, text zone, and art medium.
+5. Video Theme &amp; Sampled Frames: Classify theme, measure WPM &amp; cut rhythm, and lock visual style &amp; character/environment anchors.</pre>
+        </div>
+
+        <!-- MP Step 2 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:14px;" id="mp-section-step2">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#38bdf8; font-size:13px;"><span data-mt-icon="target" data-mt-size="15"></span> Step 2: Reverse-Engineered Title, Description, Tags &amp; Thumbnail Replica</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step2')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step2" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Using Step 1's Reverse-Engineering Blueprint:
+1. Mirror the URL's Title Formula across 4 high-CTR twisted angles keeping core search entities intact.
+2. Recreate SEO Description preserving competitor chapter timestamps, search fold hook, and theme hashtags.
+3. Lock 30 ranked Tags strictly to the video's duration format (&lt;=60s Shorts vs &gt;60s Long-Form) and real theme keywords.
+4. Build AI Thumbnail Replica prompts cloning the reference thumbnail's focal side, palette swatches, text zone, and detected art medium.</pre>
+        </div>
+
+        <!-- MP Step 3 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:14px;" id="mp-section-step3">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#fbbf24; font-size:13px;"><span data-mt-icon="pipeline" data-mt-size="14"></span> Step 3: Reverse-Engineered Script, WPM &amp; Hook Architecture</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step3')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step3" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">REVERSE-ENGINEERED SCRIPT &amp; HOOK DIRECTIVES:
+1. 0–3s Hook Match: Open immediately matching the competitor URL's tension/curiosity pattern—strictly zero filler pleasantries.
+2. Strict Duration &amp; WPM Lock (±10%): Match target duration at reverse-engineered WPM using complete grammatical sentences (never chop mid-phrase).
+3. Theme &amp; Narrative Arc: Follow the 5-Act tension curve extracted in Step 1 (Hook -&gt; Escalation -&gt; Turning Point -&gt; Climax -&gt; Resolution).
+4. Research Grounding: Weave in extracted key facts, domain entities, and viewer curiosity questions.</pre>
+        </div>
+
+        <!-- MP Step 4 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(145,145,145,0.3); border-radius:10px; padding:14px;" id="mp-section-step4">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#919191; font-size:13px;"><span data-mt-icon="film" data-mt-size="16"></span> Step 4: Sentence-Clean Storyboard Cuts &amp; Emotion Beat Tags</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step4')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step4" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Reverse-engineer storyboard pacing cleanly from the URL:
+1. Cut strictly at natural sentence/clause boundaries—never mid-sentence ('The.' / 'all.').
+2. Match cut rhythm (4–8s cuts) across the full duration without truncation.
+3. Annotate camera shot framing + scene emotion beats ('hook_intrigue', 'suspense_whisper', 'revelation_shock', 'urgency_climax', 'warm_empathy').</pre>
+        </div>
+
+        <!-- MP Step 5 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(114,114,114,0.3); border-radius:10px; padding:14px;" id="mp-section-step5">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#999999; font-size:13px;"><span data-mt-icon="mic" data-mt-size="16"></span> Step 5: Complete-Pass Continuous Voice + Emotion Sculpting</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step5')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step5" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">COMPLETE VOICE + EMOTION REVERSE-ENGINEERING DIRECTIVES:
+1. Synthesize the COMPLETE narration AT ONCE in one continuous pass (zero choppy per-scene cold starts).
+2. Align exact word boundaries cleanly via WordBoundary stream or local Whisper alignment.
+3. Apply per-scene emotional acting curves matching the reverse-engineered Video Theme: whispered intimate suspense (-2.8 dB), dramatic reveal breath pauses, intense climax projection (+2.2 dB), subtle vocal-booth air, and smooth crossfades.</pre>
+        </div>
+
+        <!-- MP Step 6 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(79,79,79,0.3); border-radius:10px; padding:14px;" id="mp-section-step6">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#4f4f4f; font-size:13px;"><span data-mt-icon="palette" data-mt-size="16"></span> Step 6: Theme- &amp; Frame-Locked Reverse-Engineered Visual Prompts</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step6')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step6" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Formulate prompts directly from the Reverse-Engineering Blueprint:
+1. Lock Video Theme &amp; Thumbnail Color Palette across 100% of scenes.
+2. Lock detected Art Medium from sampled video frames (3D Sketch / 2D Stick-Figure / Cartoon / Anime / Photorealistic) without contamination.
+3. Embed persistent Character Anchor &amp; Environment Anchor derived from URL forensics.
+4. Enforce crisp zero-text framing (--no text, no watermark, no logo, no blur).</pre>
+        </div>
+
+        <!-- MP Step 7 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(244,63,94,0.3); border-radius:10px; padding:14px;" id="mp-section-step7">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#f43f5e; font-size:13px;"><span data-mt-icon="settings" data-mt-size="16"></span> Step 7: Reverse-Engineered Format, Aspect &amp; Model Gate</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step7')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step7" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Configure format and model directly from Step 1's Reverse-Engineering Blueprint:
+1. Aspect Match: Auto-lock 9:16 vertical for Shorts (&lt;=60s) vs 16:9 widescreen for Long-Form (&gt;60s).
+2. Theme &amp; Medium Model Route: Select Nano Banana 2.1 / Veo models matching the detected art medium.
+3. Variant Budget: 1 cohesive asset per scene beat matching full video length.</pre>
+        </div>
+
+        <!-- MP Step 8 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(156,156,156,0.3); border-radius:10px; padding:14px;" id="mp-section-step8">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#9c9c9c; font-size:13px;"><span data-mt-icon="play" data-mt-size="16"></span> Step 8: Stealth Chrome Extension Dispatch &amp; Webhook Sync</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step8')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step8" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Stealth Google Flow dispatch preserving Reverse-Engineered Theme &amp; Style Locks:
+1. Enqueue all theme-locked visual prompts and thumbnail replica prompts with scene_idx dedup.
+2. Execute 6–9s randomized stealth pacing without mutating Flow page DOM attributes.
+3. Capture completed renders directly into project output folders via /api/asset_ready.</pre>
+        </div>
+
+        <!-- MP Step 9 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(74,74,74,0.3); border-radius:10px; padding:14px;" id="mp-section-step9">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#4a4a4a; font-size:13px;"><span data-mt-icon="shield" data-mt-size="15"></span> Step 9: 100% Scene Coverage &amp; Theme Self-Healing Gate</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step9')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step9" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Reverse-Engineered Quality Assurance Gate:
+1. Scan local folders for 100% scene_idx coverage and valid image/video headers.
+2. Recover failed scenes with single-click leftover Retry or Brain Auto-Fix tuned to video theme.</pre>
+        </div>
+
+        <!-- MP Step 10 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(251,146,60,0.3); border-radius:10px; padding:14px;" id="mp-section-step10">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#fb923c; font-size:13px;"><span data-mt-icon="sliders" data-mt-size="16"></span> Step 10: Continuous Master Audio &amp; Visual Timeline Merger</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step10')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step10" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Frame-Accurate Reverse-Engineered Timeline Sync:
+1. Align every scene visual cut to exact word-aligned timestamps from Step 5's continuous emotional voice track.
+2. Stream unbroken master_voiceover.wav during long-form assembly to eliminate inter-scene audio clicks.</pre>
+        </div>
+
+        <!-- MP Step 11 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(153,153,153,0.3); border-radius:10px; padding:14px;" id="mp-section-step11">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#999999; font-size:13px;"><span data-mt-icon="sparkles" data-mt-size="14"></span> Step 11: Reverse-Engineered Theme Color Grading &amp; VFX</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step11')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step11" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Theme-Matched Color Grading &amp; Atmospheric Polish:
+1. Auto-select LUT grade matching Step 1 Video Theme &amp; Thumbnail Palette (Dark Thriller Bleach / Warm Gold / Teal &amp; Orange).
+2. Preserve cohesive mood across all visual cuts through the final frame.</pre>
+        </div>
+
+        <!-- MP Step 12 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(244,114,182,0.3); border-radius:10px; padding:14px;" id="mp-section-step12">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#f472b6; font-size:13px;"><span data-mt-icon="video" data-mt-size="15"></span> Step 12: Camera Motion &amp; Theme Hook Kinetic Badge</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step12')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step12" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Reverse-Engineered Pacing Motion &amp; Opening Badge:
+1. Drive 25 Ken Burns S-Curve motion paths matching source cut energy.
+2. Display reverse-engineered 0–3s kinetic hook badge text derived from Step 2 packaging.</pre>
+        </div>
+
+        <!-- MP Step 13 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(83,83,83,0.3); border-radius:10px; padding:14px;" id="mp-section-step13">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#535353; font-size:13px;"><span data-mt-icon="music" data-mt-size="16"></span> Step 13: Theme-Matched BGM Soundtrack &amp; -22 dB Emotional Mix</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step13')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step13" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Reverse-Engineered Soundtrack &amp; Ducking:
+1. Auto-match BGM mood directly to Step 1 Video Theme (Dark Ambient Mystery / Epic Orchestral / Soothing Lo-Fi).
+2. Lock BGM ducking cleanly at -22 dB beneath continuous emotional narration + strategic impact/transition SFX.</pre>
+        </div>
+
+        <!-- MP Step 14 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(250,204,21,0.3); border-radius:10px; padding:14px;" id="mp-section-step14">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#facc15; font-size:13px;"><span data-mt-icon="pipeline" data-mt-size="14"></span> Step 14: Broadcast Render &amp; Theme Caption Preflight</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step14')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step14" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">FFmpeg Master Render &amp; Pre-Flight Directives:
+1. Run Viral Preflight Audit against source duration target and mobile thumbnail timestamp safe-zone.
+2. Encode 1080p NVENC/x264 CRF 18 MP4 burning theme-matched animated captions synced to the master audio.</pre>
+        </div>
+
+        <!-- MP Step 15 -->
+        <div style="background:rgba(23,23,23,0.8); border:1px solid rgba(100,100,100,0.3); border-radius:10px; padding:14px;" id="mp-section-step15">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:#646464; font-size:13px;"><span data-mt-icon="layers" data-mt-size="16"></span> Step 15: Reverse-Engineered YouTube SEO Delivery Bundle</strong>
+            <button type="button" class="btn-mini" onclick="copyMasterPromptText('mp-code-step15')"><span data-mt-icon="copy" data-mt-size="14"></span> Copy</button>
+          </div>
+          <pre id="mp-code-step15" style="font-family:'Fira Code', monospace; font-size:11px; color:#d4d4d4; background:rgba(0,0,0,0.5); padding:10px; border-radius:6px; white-space:pre-wrap; margin:0;">Complete Reverse-Engineered Release Package:
+1. Bundle final_video.mp4, recreated 16:9 thumbnail.jpg, metadata.txt (title, SEO chapters description, 30 format-matched tags), subtitles.srt, and 01_Research/research_dossier.json.
+2. Ready for instant desktop playback, multi-language auto-dubbing, or direct YouTube upload.</pre>
+        </div>
+
+      </div>
+      <div class="web-modal-footer">
+        <button type="button" class="flow-pill-btn primary" id="btn-close-master-prompts-modal-ft">Close Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE UPLOAD MODAL -->
+  <div class="web-modal-overlay" id="web-youtube-modal" style="display: none;">
+    <div class="web-modal-box" style="max-width: 640px; border-color: rgba(239, 68, 68, 0.4);">
+      <div class="web-modal-header" style="border-bottom-color: rgba(239, 68, 68, 0.2);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span data-mt-icon="youtube" data-mt-size="22" style="color:#f87171;"></span>
+          <div>
+            <h3 style="margin: 0; color: #f87171; font-size: 16px;">1-Click Direct YouTube Channel Publisher</h3>
+            <span style="font-size: 12px; color: #a1a1a1;">Direct OAuth 2.0 Upload with SEO Tags & Scheduling</span>
+          </div>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-yt-modal" aria-label="Close"><span data-mt-icon="close" data-mt-size="16"></span></button>
+      </div>
+
+      <div class="web-modal-body" style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <!-- Channel Status Card -->
+        <div style="background: rgba(23,23,23, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 38px; height: 38px; border-radius: 50%; background: #dc2626; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff;">
+              <span data-mt-icon="play" data-mt-size="16" style="color:#fff;"></span>
+            </div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fafafa;" id="yt-channel-name">Checking Channel...</div>
+              <div style="font-size: 11px; color: #a1a1a1;" id="yt-channel-stats">Subscribers: -- • Videos: --</div>
+            </div>
+          </div>
+          <button type="button" class="btn-mini" id="btn-reauth-youtube" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444;">
+            Connect / Re-Auth
+          </button>
+        </div>
+
+        <!-- Video Metadata Inputs -->
+        <div>
+          <label style="font-size: 12px; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">Video Title</label>
+          <input type="text" id="yt-upload-title" class="flow-input" style="font-size: 13px; font-weight: 600;">
+        </div>
+
+        <div>
+          <label style="font-size: 12px; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">Description & Chapters</label>
+          <textarea id="yt-upload-desc" class="flow-input" style="height: 90px; font-size: 12px; resize: vertical;"></textarea>
+        </div>
+
+        <div>
+          <label style="font-size: 12px; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">Tags (Comma Separated)</label>
+          <input type="text" id="yt-upload-tags" class="flow-input" style="font-size: 12px;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label style="font-size: 12px; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">Privacy Status</label>
+            <select id="yt-upload-privacy" class="flow-select">
+              <option value="private" selected>Private (Review before release)</option>
+              <option value="unlisted">Unlisted (Shareable link)</option>
+              <option value="public">Public (Instant Live)</option>
+              <option value="scheduled">Scheduled Release</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 12px; font-weight: 700; color: #38bdf8; display: block; margin-bottom: 4px;">Category</label>
+            <select id="yt-upload-category" class="flow-select">
+              <option value="27" selected>Education</option>
+              <option value="24">Entertainment</option>
+              <option value="22">People & Blogs</option>
+              <option value="28">Science & Technology</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="yt-schedule-container" style="display: none;">
+          <label style="font-size: 12px; font-weight: 700; color: #fbbf24; display: block; margin-bottom: 4px;">Scheduled Release Date & Time</label>
+          <input type="datetime-local" id="yt-upload-publish-at" class="flow-input" style="font-size: 13px;">
+        </div>
+
+        <!-- Upload Progress & Status -->
+        <div id="yt-upload-progress-box" style="display: none; background: rgba(23,23,23, 0.9); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 12px; color: #fafafa;" id="yt-upload-status-text">Uploading to YouTube...</span>
+            <span style="font-size: 12px; font-weight: 700; color: #ef4444;" id="yt-upload-pct">0%</span>
+          </div>
+          <div class="progress-bar-track" style="height: 6px;">
+            <div class="progress-bar-fill" id="yt-upload-bar" style="width: 0%; background: #ef4444;"></div>
+          </div>
+          <div id="yt-upload-link-box" style="margin-top: 8px; display: none;">
+            <a href="#" target="_blank" id="yt-upload-video-link" style="color: #38bdf8; font-size: 12px; text-decoration: underline;">Open Uploaded Video on YouTube </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="web-modal-footer" style="border-top-color: rgba(239, 68, 68, 0.2); display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="flow-pill-btn" id="btn-close-yt-modal-ft">Cancel</button>
+        <button type="button" class="flow-btn-primary" id="btn-confirm-yt-upload" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); border-color: #f87171; font-weight: 700;">
+          <span data-mt-icon="play" data-mt-size="16"></span> Start Upload to Channel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="web-toast" id="web-toast"></div>
+
+  <!-- APP SCRIPT -->
+  <script src="studio-runtime.js"></script>
+  
+  
+  
+  
+  
+<dialog id="v8-pair-dialog" aria-labelledby="v8-pair-heading">
+  <header class="v8-pair-heading-row">
+    <div>
+      <h2 id="v8-pair-heading">Connect Flow Companion</h2>
+      <p>Generate a one-time code and enter it in the V8 Chrome companion.</p>
+    </div>
+    <form method="dialog"><button type="submit" class="v8-pair-close" aria-label="Close pairing">×</button></form>
+  </header>
+  <div class="v8-pair-content">
+    <p id="v8-pair-status" aria-live="polite" role="status">Checking connection…</p>
+    <div id="v8-pair-code-panel" hidden>
+      <div><strong id="v8-pair-code"></strong><p id="v8-pair-expiry"></p></div>
+      <button type="button" id="v8-pair-copy">Copy code</button>
+    </div>
+    <p class="mt-help"><a href="https://megtube.com/site/product-downloads" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Downloads</a> · <a href="https://megtube.com/site/demos#companion" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Extension demo</a> · <a href="https://megtube.com/site/demos#tour-companion" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Watch walkthrough</a></p><div class="v8-pair-actions">
+      <button type="button" class="flow-btn-primary" id="v8-pair-new" hidden>Generate pairing code</button>
+      <button type="button" id="v8-pair-disconnect" hidden>Disconnect companion</button>
+      <button type="button" class="flow-btn-primary" id="v8-pair-sign-in" hidden>Open Studio sign-in</button>
+    </div>
+  </div>
+</dialog>
+
+<script defer src="v8-pair.js"></script>
+</body>
+</html>
+
+

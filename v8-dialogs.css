@@ -1,0 +1,100 @@
+/* Studio dialogs share the same usable viewport, surfaces and focus treatments. */
+:root {
+  --dialog-surface: #1b1b1b;
+  --dialog-raised: #272727;
+  --dialog-text: #f2f2f2;
+  --dialog-muted: #c9c9c9;
+  --dialog-line: #555555;
+  --dialog-accent: #c8c8c8;
+  --dialog-on-accent: #1e1e1e;
+  --dialog-scrim: #0d0d0dba;
+}
+:root[data-v8-theme="light"] {
+  --dialog-surface: #f9f9f9;
+  --dialog-raised: #e9e9e9;
+  --dialog-text: #1c1c1c;
+  --dialog-muted: #494949;
+  --dialog-line: #c4c4c4;
+  --dialog-accent: #484848;
+  --dialog-on-accent: #fff;
+  --dialog-scrim: #19191994;
+}
+#v8-pair-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(460px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:is(#v8-pair-dialog,.web-modal-dialog,.web-modal-box,.modal-surface,dialog.native-otp-dialog[open]) {
+  color: var(--dialog-text);
+  background: var(--dialog-surface);
+  border: 1px solid var(--dialog-line);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px #090909cc, inset 0 1px #fff1;
+}
+:is(#v8-pair-dialog,dialog.tube-modal-dialog,dialog.native-otp-dialog)::backdrop,
+:is(.web-modal-backdrop,.web-modal-overlay) {
+  background: var(--dialog-scrim);
+  backdrop-filter: blur(8px);
+}
+:is(.web-modal-backdrop,.web-modal-overlay) {
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 10000;
+}
+:is(.web-modal-dialog,.web-modal-box) {
+  width: min(100%, 680px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:is(.web-modal-header,.web-modal-footer,.modal-header,.modal-footer) {
+  border-color: var(--dialog-line);
+}
+#v8-pair-dialog [hidden] { display:none!important; }
+.v8-pair-heading-row {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:22px 24px 18px;
+  background:linear-gradient(135deg,var(--dialog-raised),var(--dialog-surface));
+  border-bottom:1px solid var(--dialog-line);
+}
+.v8-pair-heading-row h2 {font-size:clamp(19px, 4vw, 24px);line-height:1.2;font-weight:750;letter-spacing:-.035em}
+.v8-pair-heading-row p, #v8-pair-expiry {margin-top:8px;color:var(--dialog-muted);font-size:13px;line-height:1.45}
+.v8-pair-content {padding:18px 24px;display:grid;gap:16px}
+#v8-pair-status {font-size:14px;line-height:1.45;color:var(--dialog-text)}
+#v8-pair-code-panel {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--dialog-raised);padding:14px;border:1px solid var(--dialog-line);border-radius:12px;
+}
+#v8-pair-code {font:750 clamp(19px, 6vw, 26px)/1.25 ui-monospace,Consolas,monospace;letter-spacing:.15em;user-select:all;color:var(--dialog-accent)}
+.v8-pair-actions {display:flex;flex-wrap:wrap;gap:8px}
+#v8-pair-dialog button {
+  cursor:pointer;padding:8px 12px;min-height:38px;border-radius:10px;
+  border:1px solid var(--dialog-line);color:var(--dialog-text);background:var(--dialog-raised);
+}
+#v8-pair-dialog button.flow-btn-primary {background:var(--dialog-accent);color:var(--dialog-on-accent);border-color:var(--dialog-accent);font-weight:700}
+#v8-pair-dialog button:focus-visible {outline:2px solid var(--dialog-accent);outline-offset:2px}
+#v8-pair-dialog button:disabled {opacity:.65;cursor:wait}
+#v8-pair-dialog .v8-pair-close {min-width:38px;font-size:19px;line-height:1}
+#v8-pair-open {white-space:nowrap}
+@media (max-width:460px) {
+  .v8-pair-heading-row, .v8-pair-content {padding:16px}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(#v8-pair-dialog,dialog.tube-modal-dialog,dialog.native-otp-dialog)::backdrop,
+  :is(.web-modal-backdrop,.web-modal-overlay) {animation:none;transition:none}
+}
+
+

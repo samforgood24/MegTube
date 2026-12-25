@@ -1,0 +1,18 @@
+nav[aria-label="MegTube online"] img{width:130px;height:25px;object-fit:contain;display:block}
+@media(max-width:680px){
+ nav[aria-label="MegTube online"]{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:16px!important;padding:8px 14px!important;min-height:42px!important;height:42px!important;box-sizing:border-box;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+ nav[aria-label="MegTube online"] a{flex:0 0 auto!important;white-space:nowrap;font-size:12px!important}
+ nav[aria-label="MegTube online"] img{width:112px;height:22px}
+ #app-workspace-shell,.app-workspace-shell{height:calc(100dvh - 42px)!important;min-height:0!important}
+ .main-content{box-sizing:border-box;min-height:0;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ .topbar-actions{display:flex!important;flex-wrap:nowrap!important;max-width:100%;min-width:0;overflow-x:auto;gap:7px!important;padding:4px 0 8px!important;scrollbar-width:thin;align-items:center!important}
+ .topbar-actions>*{flex-shrink:0!important}
+ .topbar-actions select{max-width:140px!important}
+ #btn-turbo-autopilot{order:-3;white-space:nowrap}
+ #btn-turbo-autopilot span{display:inline!important}
+ #v8-pair-open{order:-2}
+ #mxopen{order:-1;white-space:nowrap}
+ .topbar-actions :is(button,select){min-height:42px!important}
+ .sidebar .nav-item{min-height:48px!important}
+ .hub-filter-bar{margin-bottom:12px}
+}
